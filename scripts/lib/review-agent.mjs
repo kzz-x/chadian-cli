@@ -221,7 +221,7 @@ async function main(){
     config[provider]=settings;
   }
   await resolveTool(provider,config);
-  await mkdir(backgroundDirectory(),{recursive:true});
+  await mkdir(backgroundDirectory(),{recursive:true,mode:0o700});
   await writeFile(settingsFile(),JSON.stringify(config,null,2),{mode:0o600});
   console.log('设置已保存，下一份新稿生效。');
 }

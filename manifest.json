@@ -45,15 +45,19 @@
   },
   {
     "name": "scripts/files.mjs",
-    "sha256": "f399c7fe44465d99f7340399908936e67b9b439ceabacab3572d21712c632498"
+    "sha256": "1056a59e80a2688284682a284d4a8eee40de0431004fc87b0e1dcc586eb9c453"
   },
   {
     "name": "scripts/worker.mjs",
-    "sha256": "414472230245ea02f5a0f1f9f0fa131e436305c3f4560a9b4da60340b4f5fd91"
+    "sha256": "6029e70c642f93a7f01aadddcff39ddb79d8fd0f202f35fb28e640e294e00271"
   },
   {
     "name": "scripts/review-service.ps1",
     "sha256": "717c3cc3ab3242c7c8565fd69b9a8ea8d16235cfdd4cb6c8815f3856428e0873"
+  },
+  {
+    "name": "scripts/review-service-mac.mjs",
+    "sha256": "3ed1b1a16625bac3b67aad9f704d0cf2397f8c5466aa781cc1c8c91bc05eaa5b"
   },
   {
     "name": "scripts/package.json",
@@ -81,11 +85,11 @@
   },
   {
     "name": "scripts/lib/review-agent.mjs",
-    "sha256": "9383cb3d4c40734793811d61b26970211b9f76cbf0042126751f0f0315fe7b41"
+    "sha256": "4b00e6f3995c36ed5bc07a2a2f46e6b2191ff2cd30499f1a94358a32a3d1ff9a"
   },
   {
     "name": "scripts/lib/vault.mjs",
-    "sha256": "0d00dd9e14d7281935e509147cbce776080a60334335a23d1b062d6f2f525032"
+    "sha256": "9f880a606af675dd19c55ffa8da3b7bf813ac1dae151ebf5539db80962dcb17e"
   },
   {
     "name": "scripts/lib/adapters/local-chat.mjs",

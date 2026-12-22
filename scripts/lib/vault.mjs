@@ -1,9 +1,12 @@
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { randomUUID,createHash } from 'node:crypto';
+import { homedir } from 'node:os';
 
 function location() {
+  if (process.platform === 'darwin')
+    return process.env.CHADIAN_TERMINAL_STATE_DIR || join(homedir(),'Library','Application Support','ChadianCatalog','Terminal');
   if (process.platform !== 'win32')
     throw Error('本机后台准备需要 Windows 用户凭据保护。');
   return (
@@ -45,12 +48,54 @@ function protect(value, open) {
 export const savePair=data=>writeProtected('pair.dpapi',data);
 export const saveBackground=data=>writeProtected('review.dpapi',data);
 export const backgroundDirectory=()=>location();
-export const saveNative=data=>writeProtected('native-review.dpapi',data);
+// The macOS login keychain holds the optional workstation grant only.
+// Feishu credentials always remain under the Feishu CLI's control.
+const keyAccount=()=>createHash('sha256').update(location()).digest('hex').slice(0,32);
+const keyService='com.chadian.cli.native-review';
+const keyError=()=>Object.assign(Error('无法核对当前用户的登录钥匙串。请核对工作站状态后再操作。'),{code:'KEYCHAIN'});
+function security(args,input,allowMissing=false){
+  try{
+    return execFileSync('/usr/bin/security',args,{input,encoding:'utf8',stdio:['pipe','pipe','ignore'],timeout:15000}).trim();
+  }catch(e){
+    if(allowMissing&&e.status===44)return null;
+    throw keyError();
+  }
+}
+function readKey(account){
+  return security(['find-generic-password','-s',keyService,'-a',account,'-w']);
+}
+function saveKey(account,data){
+  const encoded=Buffer.from(JSON.stringify(data),'utf8').toString('base64');
+  // Send the value only on stdin. Never include it in argv or errors.
+  security(['-i'],'add-generic-password -s '+keyService+' -a '+account+' -U -w '+encoded+'\n');
+  if(readKey(account)!==encoded)throw keyError();
+}
+function deleteKey(account){
+  security(['delete-generic-password','-s',keyService,'-a',account],undefined,true);
+}
+export async function checkProtection(){
+  if(process.platform==='darwin'){
+    const tmp='preflight-'+randomUUID();
+    try{saveKey(tmp,{test:true})}finally{deleteKey(tmp)}
+  }else{
+    const sample=Buffer.from('chadian-cli');
+    if(!protect(protect(sample,false),true).equals(sample))throw Error('无法核实本机用户凭据保护。');
+  }
+}
+export async function saveNative(data){
+  if(process.platform==='darwin')return saveKey(keyAccount(),data);
+  return writeProtected('native-review.dpapi',data);
+}
 export async function loadNative(){
+  if(process.platform==='darwin'){
+    try{return JSON.parse(Buffer.from(readKey(keyAccount()),'base64').toString('utf8'))}
+    catch{throw keyError()}
+  }
   const file=join(location(),'native-review.dpapi');
   return JSON.parse(protect(await readFile(file),true).toString('utf8'));
 }
 export async function forgetNative(){
+  if(process.platform==='darwin')return deleteKey(keyAccount());
   await rm(join(location(),'native-review.dpapi'),{force:true});
 }
 export async function loadBackground(){

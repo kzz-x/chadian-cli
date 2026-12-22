@@ -16,6 +16,7 @@ const files=[
   "scripts/files.mjs",
   "scripts/worker.mjs",
   "scripts/review-service.ps1",
+  "scripts/review-service-mac.mjs",
   "scripts/package.json",
   "scripts/package-lock.json",
   "scripts/lib/manifest.mjs",

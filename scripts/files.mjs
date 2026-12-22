@@ -1,5 +1,5 @@
 import {constants,createReadStream,existsSync} from 'node:fs';
-import {copyFile,mkdir,open,lstat,link,unlink,readFile,mkdtemp,rmdir} from 'node:fs/promises';
+import {copyFile,mkdir,open,lstat,link,unlink,readFile,mkdtemp,rmdir,realpath} from 'node:fs/promises';
 import {resolve,join,extname,dirname,basename} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {lark} from './transport.mjs';
@@ -58,6 +58,7 @@ export async function upload(c,file,o,onlyStage=false){
   return c.call('intake',[],{body:{project:item.id,origin}});
 }
 async function fullFolder(c,root,o){
+  root=await realpath(root); // macOS /tmp and /var can be aliases for /private.
   const {readBound,makePlan,verifyProvenance}=await import(resource('manifest.mjs'));
   const plan=await makePlan(root);
   const [manifest]=await readBound(root,'投稿清单.json');

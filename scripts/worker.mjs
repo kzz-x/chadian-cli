@@ -18,10 +18,12 @@ export async function preparation(c,[mode='status',id,...rest],o,test={}){
   if(mode==='enable'){
     if(!status.storageReady)throw Error('未配置经核实的独立待审目录，未启动。');
     if(status.linked&&!o.replace)throw Error('已有设备。核实后若要替换，请加 --replace。');
+    await vault.checkProtection();
     const proof=randomBytes(32).toString('base64url');
     const paired=await c.call('_pair',[],{proof,body:{purpose:'prepare',confirmed:true,analysis:provider}});
     if(!paired.link||!paired.background)throw Error('未取得授权回执，请检查后台准备状态。');
-    await vault.saveNative({proof,link:paired.link,binding:c.binding});
+    try{await vault.saveNative({proof,link:paired.link,binding:c.binding})}
+    catch{throw Object.assign(Error('原站已登记，本机未确认保存。请先查 prepare status，勿重复登记。'),{code:'GRANT_STORAGE'})}
     return {enabled:true,provider,watching:false};
   }
   if(mode==='stop'){
@@ -56,7 +58,7 @@ export async function preparation(c,[mode='status',id,...rest],o,test={}){
 export async function watch(){
   const {backgroundDirectory}=await import(resource('vault.mjs'));
   const dir=backgroundDirectory();
-  await mkdir(dir,{recursive:true});
+  await mkdir(dir,{recursive:true,mode:0o700});
   let delay=15000,c,since=0;
   for(;;){
     let summary;
