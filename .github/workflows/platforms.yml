@@ -2,7 +2,7 @@ name: Native clients
 on:
   push:
     branches: [main, feat/cross-platform-v130]
-    paths: ['install.*', 'scripts/**', 'tests/**', 'manifest.json', 'SKILL.md', 'references/**']
+    paths: ['.github/workflows/platforms.yml', 'install.*', 'scripts/**', 'tests/**', 'manifest.json', 'SKILL.md', 'references/**']
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15, platform: darwin, arch: arm64 }
+          - { os: macos-26, platform: darwin, arch: arm64 }
           - { os: macos-15-intel, platform: darwin, arch: x64 }
           - { os: windows-11-arm, platform: win32, arch: arm64 }
           - { os: windows-2025, platform: win32, arch: x64 }
