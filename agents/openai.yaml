@@ -1,0 +1,4 @@
+interface:
+  display_name: "差点后期 CLI"
+  short_description: "通过飞书和妙搭本人账号检索、取件、投稿、审核和维护卡片"
+  default_prompt: "用 $chadian-cli 核对我的身份和权限，搜索“芯片”并列出前五项，不下载、不改数据。"

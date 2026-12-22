@@ -1,0 +1,13 @@
+node_modules/
+.env*
+*.dpapi
+*.log
+*.zip
+*.tsbuildinfo
+.site*
+site.txt
+.DS_Store
+Thumbs.db
+dist/
+coverage/
+__pycache__/

@@ -1,0 +1,94 @@
+[
+  {
+    "name": "SKILL.md",
+    "sha256": "bb9114277dae6a6c616b7d6c8c16e47aa6fcd6610a4b2a6abf7f3b92196e636e"
+  },
+  {
+    "name": "install.ps1",
+    "sha256": "91aec56d86fe9c99b8d83945eb2955ef1074850a67399d5a9bc33f84564934ef"
+  },
+  {
+    "name": "references/operations.md",
+    "sha256": "5cf01b27ba41d1f2dcdc450188f38e28a6985829026ff9fe23a0d1e166d629f3"
+  },
+  {
+    "name": "agents/openai.yaml",
+    "sha256": "850a3c6aeaac7c968d38779ffc626786b932810d8f338d35e7690968df2d4f38"
+  },
+  {
+    "name": "scripts/chadian.cmd",
+    "sha256": "3bdcbf73e11a12ac26cf3093e7b4abd3392020b09423c9a90ae4aa5b295ff585"
+  },
+  {
+    "name": "scripts/chadian.mjs",
+    "sha256": "b77b485b1cfed34acab4dbe42269d1735600cc6ed19945fb8c46b387de472585"
+  },
+  {
+    "name": "scripts/actions.mjs",
+    "sha256": "a9aa8115baeeaecdf3a7cb42c1126fafb6068ae09ff5dd0cdbf5b1d3b169c016"
+  },
+  {
+    "name": "scripts/routes.mjs",
+    "sha256": "0d9b29df1fd9af829d9f1a7f464d2c63789e596e0065f6355021e75aa0a5aee2"
+  },
+  {
+    "name": "scripts/transport.mjs",
+    "sha256": "e57137cdb4ed9fbac3f143fc9e02b95a6626a23f400575362242c62130f36f7c"
+  },
+  {
+    "name": "scripts/files.mjs",
+    "sha256": "f399c7fe44465d99f7340399908936e67b9b439ceabacab3572d21712c632498"
+  },
+  {
+    "name": "scripts/worker.mjs",
+    "sha256": "414472230245ea02f5a0f1f9f0fa131e436305c3f4560a9b4da60340b4f5fd91"
+  },
+  {
+    "name": "scripts/review-service.ps1",
+    "sha256": "717c3cc3ab3242c7c8565fd69b9a8ea8d16235cfdd4cb6c8815f3856428e0873"
+  },
+  {
+    "name": "scripts/package.json",
+    "sha256": "cd9679999f94bbcdec8cb6bb77eee93e91eccbe9e77c041b0a2eac0b977e9bba"
+  },
+  {
+    "name": "scripts/package-lock.json",
+    "sha256": "ecab81b268aed39eab53cc3947fc3d61fed24fa890e2ecdad7c521b8a273e8ca"
+  },
+  {
+    "name": "scripts/lib/manifest.mjs",
+    "sha256": "53b370224cdcdc00a87b3b2a8623d5a7d82ee2156a85bb6908ac9db700ad0903"
+  },
+  {
+    "name": "scripts/lib/intake-core.mjs",
+    "sha256": "cbe8fe30c38a5e936325ea1a26d77a1d192062e3dd20c4ee8cbf05e100a7c299"
+  },
+  {
+    "name": "scripts/lib/intake-media.mjs",
+    "sha256": "e05272b47c6e69d98fb04d3fca587231751392e510fe7625b38be472bba1036e"
+  },
+  {
+    "name": "scripts/lib/intake-blender.py",
+    "sha256": "825025a8ee2d33fdf44027a8cb64e3f191468a05007142d70667ad68269d3a56"
+  },
+  {
+    "name": "scripts/lib/review-agent.mjs",
+    "sha256": "57d9e89be054102beb8fe117fd5507b68bf7136108e6dbdfde88b2ac3f13772a"
+  },
+  {
+    "name": "scripts/lib/vault.mjs",
+    "sha256": "0d00dd9e14d7281935e509147cbce776080a60334335a23d1b062d6f2f525032"
+  },
+  {
+    "name": "scripts/lib/adapters/local-chat.mjs",
+    "sha256": "0fe0bc5d80d11df337708a52ecfb9c5c20c58e349e7e498fb7a14b0b3724db46"
+  },
+  {
+    "name": "scripts/site.mjs",
+    "sha256": "a04c5e58d29b6c9df5005e3a059accdcec54af66c3e5a80f140d37ceaa922d1c"
+  },
+  {
+    "name": "README.md",
+    "sha256": "7f10fa03f628eedb8d72014a24e3bb9f4092cb8bb8cdb88951e250ebfc92c2c8"
+  }
+]
