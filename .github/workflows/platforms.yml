@@ -1,0 +1,40 @@
+name: Native clients
+on:
+  push:
+    branches: [main, feat/cross-platform-v130]
+    paths: ['install.*', 'scripts/**', 'tests/**', 'manifest.json', 'SKILL.md', 'references/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: ${{ matrix.os }} / ${{ matrix.arch }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, platform: darwin, arch: arm64 }
+          - { os: macos-15-intel, platform: darwin, arch: x64 }
+          - { os: windows-11-arm, platform: win32, arch: arm64 }
+          - { os: windows-2025, platform: win32, arch: x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          architecture: ${{ matrix.arch }}
+          package-manager-cache: false
+      - name: Verify native Node and runner
+        run: node -e "const os=require('node:os'); console.log(process.version,process.platform,process.arch,os.machine()); if (process.platform!=='${{ matrix.platform }}'||process.arch!=='${{ matrix.arch }}'||os.arch()!==process.arch) process.exit(1)"
+      - name: Isolated install, identity, storage and business tests
+        run: node --test
+      - name: Check the published Feishu CLI without signing in
+        run: |
+          npm install --prefix ./test-lark --no-audit --no-fund --no-save @larksuite/cli@1.0.96
+          node tools/check-lark.mjs ./test-lark/node_modules/.bin
