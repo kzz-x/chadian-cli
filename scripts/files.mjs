@@ -5,6 +5,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {lark} from './transport.mjs';
 import {site} from './routes.mjs';
 import {driveToken} from './site.mjs';
+import {requireChannel,sameChannel} from './channels.mjs';
 export const resource=name=>new URL((existsSync(new URL('./lib/',import.meta.url))?'./lib/':'../../terminal/')+name,import.meta.url);
 async function digest(file){
   const h=createHash('sha256');
@@ -47,20 +48,24 @@ async function stage(client,path,meta){
   return {id:f.id,digest:meta.digest,bytes:meta.bytes,existing:f.existing};
 }
 export async function upload(c,file,o,onlyStage=false){
+  const channel=onlyStage?undefined:requireChannel(o.channel);
   const path=resolve(file);
   if(!onlyStage&&(await lstat(path)).isDirectory())return fullFolder(c,path,o);
   const meta=await describe(path,onlyStage?o.role||'project':'project');
   const origin=({原创:'original',复刻:'recreated',original:'original',recreated:'recreated'})[o.origin];
   if(!onlyStage&&!['original','recreated'].includes(origin))throw Error('极简投稿须填 --origin 原创 或 --origin 复刻。');
-  if(!o.apply)return {dryRun:true,...meta,origin};
+  if(!o.apply)return {dryRun:true,...meta,origin,channel};
   const item=await stage(c,path,meta);
   if(onlyStage)return item;
-  return c.call('intake',[],{body:{project:item.id,origin}});
+  const receipt=await c.call('intake',[],{body:{project:item.id,origin,channel}});
+  if(!receipt?.id||receipt.channel!==channel)throw Object.assign(Error('收稿单频道未核实。请先查我的提交和原单 '+(receipt?.id||'')+'，不要重复投稿。'),{code:'CHANNEL_RECEIPT'});
+  return receipt;
 }
 async function fullFolder(c,root,o){
   root=await realpath(root); // macOS /tmp and /var can be aliases for /private.
   const {readBound,makePlan,verifyProvenance}=await import(resource('manifest.mjs'));
   const plan=await makePlan(root);
+  sameChannel(o.channel,plan.channel);
   const [manifest]=await readBound(root,'投稿清单.json');
   const extra=JSON.parse((await readFile(manifest,'utf8')).replace(/^\uFEFF/,''));
   await verifyProvenance(root,plan);

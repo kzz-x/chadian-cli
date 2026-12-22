@@ -4,21 +4,25 @@
 
 ## 第一次使用
 
-在 AGY、共享技能目录、Codex 或 OpenCode 中调用已安装目录下的 `scripts/chadian.mjs`。例如，在 Windows 的 AGY 中运行下列命令。
+在 AGY、共享技能目录、Codex 或 OpenCode 中调用安装器输出的绝对路径。以下命令从已安装技能根目录运行，macOS 与 Windows 通用。
 
-```powershell
-$cli = "$HOME\.gemini\config\skills\chadian-cli\scripts\chadian.mjs"
-node $cli doctor
-node $cli verify
-node $cli whoami
+```sh
+node scripts/chadian.mjs doctor
+node scripts/chadian.mjs verify
+node scripts/chadian.mjs whoami
 ```
 
-首次直接运行 `verify` 会用飞书 CLI 查询当前账号可见的同名应用，只使用与预先固定的正式站摘要相符的 HTTPS 地址。若未能发现，执行 `node $cli setup "正式站首页地址"`。本机站点配置保存在 `~/.config/chadian-cli/site.txt`。也可设置 `CHADIAN_SITE`，同样须通过地址核验。卸载时移除自己安装的技能目录和这份本机配置即可。已经设置后台设备的用户须先按文末说明核对任务和设备授权。
+首次运行 `verify` 会用飞书 CLI 查询本人可见的应用，只使用与预先固定的正式站摘要相符的 HTTPS 地址。若未能发现，执行 `node scripts/chadian.mjs setup "正式站首页地址"`。本机站点配置保存在 `~/.config/chadian-cli/site.txt`。也可设置 `CHADIAN_SITE`，同样须通过地址核验。卸载时移除自己安装的技能目录和这份本机配置即可。已经设置后台设备的用户须先按文末说明核对任务和设备授权。
 
 ## 访问失败时
 
 | 提示 | 处理 |
 | --- | --- |
+| `LARK_PATH`、`larkCli: false` | 检查当前用户终端的 `lark-cli --version`。若桌面 Agent 未继承 PATH，可用 `CHADIAN_LARK_CLI` 指向本人安装的可执行文件绝对路径，macOS 用 `lark-cli`，Windows 用 `lark-cli.exe` 或 `lark-cli.cmd`。 |
+| `feishu: false` | 本人授权不可用，请本人核对飞书 CLI 的当前身份。缺少 Chrome、Blender 或 FFmpeg 不影响日常使用。 |
+| `KEYCHAIN`、`GRANT_STORAGE` | 核实当前系统用户的凭据保护与 `prepare status`。若站内已经登记，先核对原设备，不重复登记。 |
+| `CHANNEL_REQUIRED`、`CHANNEL_MISMATCH` | 先请投稿人选择一个频道，核对清单。不要猜测或重写原单。 |
+| `CHANNEL_RECEIPT` | 用返回的单号查原单和频道，不能再次提交。 |
 | `SITE` | 请用内部提供的正式首页地址。确认没有复制预览站、短链或其他应用地址。 |
 | `FEISHU` | 在本机检查 `lark-cli auth status`。若失败命令是应用文件操作，需确认当前飞书应用授权和账号本身是否具备对应的应用存储能力。站内投稿权限和应用文件权限分开核对。 |
 | `CLI_ROLE` | 未能核实当前账号的投稿或管理员角色，请负责人核实原站角色。 |
@@ -30,7 +34,7 @@ node $cli whoami
 
 每次连接会在本应用存储上传一个 64 字节随机摘要，核验后在本次调用结束时按路径、文件名和大小确认并清理。校验凭据最多有效 15 分钟，绝不导出飞书令牌。`login` 只核验已有授权。`logout` 不退出飞书。个人账号须自行完成飞书 CLI 的必要授权。
 
-以下示例均接在 `node $cli` 后。尖括号替换为真实值，参数文件使用 UTF-8。
+以下示例均接在 `node scripts/chadian.mjs` 后。先读[投稿与审核规则](publishing.md)，用 `channels` 列出六项，请投稿人明确选择。尖括号替换为真实值，参数文件使用 UTF-8。
 
 ## 检索和下载
 
@@ -52,8 +56,8 @@ download <ID> --stamp <stamp> --out ./project.blend --apply
 ## 投稿与审核
 
 ```text
-upload ./shot.blend --origin 原创
-upload ./shot.blend --origin 原创 --apply
+upload ./shot.blend --origin 原创 --channel "<投稿人所选频道>"
+upload ./shot.blend --origin 原创 --channel "<投稿人所选频道>" --apply
 pending
 pending --all
 inbox
@@ -66,7 +70,7 @@ reject <原单号> --kind draft --revision <数字> --note "缺少同版贴图" 
 
 通过和退回是二选一。预审未完成的极简稿不可直接发布。`--screened` 只用于已经核完同一版本的稿件。已准备的稿件通过后回读 `asset`。完整投稿用 `--kind package`，改版用 `--kind change`。审批和完成上架可能分步，仍待传输时查询 `package` 或 `change`，按原记录的 run、step 接口续作，直至回读已完成且卡片、作者、预览及来源匹配。请求超时先查原单。
 
-完整投稿用 `upload <目录>`。`投稿清单.json` 需提供 category、channel、title、assetKey、version、uses、style、format、usage、prompt、origin、keywords、dependencies、files，案例另有 caseSource。用途、风格、格式、关键词、依赖为数组。files 使用相对路径 path 和 role。project、poster、preview 各一份，附加材料用 extra。`同版预览记录.json` 含制作方式 method 和三份主文件的 assets 数组，每项写 role、path、sha256。仅在核实材料和来源后填写。普通投稿按权限送审。管理员整包直发需另有明确上架指令，使用 `--publish --apply`。已有卡用改版流程。
+完整投稿用 `upload <目录> --channel "<投稿人所选频道>"`。清单的 channel 必须是与所选频道一致的单个字符串。`投稿清单.json` 需提供 category、channel、title、assetKey、version、uses、style、format、usage、prompt、origin、keywords、dependencies、files，案例另有 caseSource。用途、风格、格式、关键词、依赖为数组。files 使用相对路径 path 和 role。project、poster、preview 各一份，附加材料用 extra。`同版预览记录.json` 含制作方式 method 和三份主文件的 assets 数组，每项写 role、path、sha256。仅在核实材料和来源后填写。普通投稿按权限送审。管理员整包直发需另有明确上架指令，使用 `--publish --apply`。已有卡用改版流程。
 
 ## 属性、收藏和其他管理
 
@@ -112,6 +116,17 @@ prepare watch --apply
 
 首次登记只覆盖登记后新交的稿件。已有设备时先查实际归属，替换需明确授权和 `--replace`。watch 每轮结束后等约 15 秒，断网退避，登录失效停止。空队列不调用模型，生成预览会占用本机资源。失败只在原单重试。不要同时运行两个工作进程。设备授权不会替代站内登录。
 
-第二层默认 off，按明确许可选 codex、opencode 或 custom。指定模型例 `model model opencode <模型名> --apply`。也可用 `model path codex <可信程序绝对路径> --apply`。其他 Agent 可用 `model path custom <本机自有的.exe或.mjs或.cjs> --apply`，程序从标准输入收一行 JSON，包含 version、instructions、facts、schema、image。仅输出符合 schema 的 JSON 对象。也可用 `model local <本机端口> <视觉模型名> --apply` 连接本机兼容服务，选择 custom。模型收到缩小的 JPEG 与特征摘要，可能计费。缓存命中、无新稿或关闭第二层时不发起模型分析。模型只提供卡片文字建议，不能决定原创性、许可、署名或上架。
+第二层默认 off，按明确许可选 codex、opencode 或 custom。指定模型例 `model model opencode <模型名> --apply`。也可用 `model path codex <可信程序绝对路径> --apply`。其他 Agent 可用 `model path custom <可信本机程序绝对路径> --apply`（macOS 可执行程序、Windows `.exe` 或两端的 `.mjs`、`.cjs`），程序从标准输入收一行 JSON，包含 version、instructions、facts、schema、image。仅输出符合 schema 的 JSON 对象。也可用 `model local <本机端口> <视觉模型名> --apply` 连接本机兼容服务，选择 custom。模型收到缩小的 JPEG 与特征摘要，可能计费。缓存命中、无新稿或关闭第二层时不发起模型分析。模型只提供卡片文字建议，不能决定原创性、许可、署名或上架。
 
-后台自启动仅在另获授权后使用 `scripts/review-service.ps1 -Mode Check` 和 `-Mode Enable`。它在当前 Windows 用户登录时启动，该用户的电脑需开机且联网。用 Status、Pause、Resume、Remove 管理本地任务。最近工作结果保存在 `%LOCALAPPDATA%\ChadianCatalog\Terminal\cli-worker.json`。移除任务不会撤回站内设备。确认后 `prepare stop --apply` 会撤回该账号的后台准备授权，包括其他已关联工作站。先停工作进程、核对设备，再撤回或退出。
+### 可选的后台工作站
+
+仅限已单独批准的指定账号。先在发行包目录用安装参数 `--with-renderer` 安装锁定的依赖。核对待审区和原设备后再登记，普通投稿用户无需执行这一步。Windows 的设备凭据由当前系统用户的 DPAPI 保护，macOS 使用登录钥匙串。首次使用时可能会有系统访问提示。设备授权和飞书 CLI 登录各自独立。
+
+| 环境 | 仅检查依赖 | 本机任务状态 | 登录后自动启动（需单独授权） |
+| --- | --- | --- | --- |
+| macOS | `node scripts/review-service-mac.mjs check` | `node scripts/review-service-mac.mjs status` | `node scripts/review-service-mac.mjs enable --apply` |
+| Windows | `./scripts/review-service.ps1 -Mode Check` | `./scripts/review-service.ps1 -Mode Status` | `./scripts/review-service.ps1 -Mode Enable` |
+
+电脑须开机、联网且本人已登录。macOS 使用当前用户 LaunchAgent，Windows 使用当前用户计划任务。管理命令用 `pause`、`resume`、`remove` 替换上表中的 `enable`，Mac 写操作保留 `--apply`。Mac 的 `status` 显示登记状态，需结合 `cli-worker.json` 的最新时间和状态判断是否仍在执行。Windows 的状态文件在 `%LOCALAPPDATA%\ChadianCatalog\Terminal`，macOS 在 `~/Library/Application Support/ChadianCatalog/Terminal`。
+
+升级准备工作站前先停工作进程，核对设备和路径。移除自动启动不会撤回站内设备。确认后 `prepare stop --apply` 会撤回该账号的后台准备授权，包括其他已关联工作站。

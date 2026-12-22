@@ -1,7 +1,7 @@
 [
   {
     "name": "SKILL.md",
-    "sha256": "bb9114277dae6a6c616b7d6c8c16e47aa6fcd6610a4b2a6abf7f3b92196e636e"
+    "sha256": "3b18a95d328777746640445710880297677c16f68e5c2aded42922fbad8ddd87"
   },
   {
     "name": "install.ps1",
@@ -16,8 +16,16 @@
     "sha256": "804f30ace1d12bd726689c28d13f25e01f1c229cdffb1d99fa08ff9b371f6159"
   },
   {
+    "name": "scripts/channels.mjs",
+    "sha256": "70b72112e4d33914ea1049314a035a7653ab513579b1d7546360d277aa3b29f8"
+  },
+  {
     "name": "references/operations.md",
-    "sha256": "5cf01b27ba41d1f2dcdc450188f38e28a6985829026ff9fe23a0d1e166d629f3"
+    "sha256": "eacc83a20040660ba8a11e2bd9844e9f3be2eba3e52a9756ec1ede5ec70d4829"
+  },
+  {
+    "name": "references/publishing.md",
+    "sha256": "95f7cb401f19c503b25572a9e204e065bd80aba738456c86cfe4fd5ec6cacedc"
   },
   {
     "name": "agents/openai.yaml",
@@ -29,11 +37,11 @@
   },
   {
     "name": "scripts/chadian.mjs",
-    "sha256": "2d4b908c8351a48a918e0c43e497782698f7c07c75f544035447dce6dc1ef271"
+    "sha256": "730980f7e7c40bec794893b82d5613be5a3a79de8108f4d17897d75eb90631f4"
   },
   {
     "name": "scripts/actions.mjs",
-    "sha256": "a9aa8115baeeaecdf3a7cb42c1126fafb6068ae09ff5dd0cdbf5b1d3b169c016"
+    "sha256": "3847481ce3bd36859a92fca71baa8f9547796366a7dabd1927e332a152a1c37b"
   },
   {
     "name": "scripts/routes.mjs",
@@ -45,7 +53,7 @@
   },
   {
     "name": "scripts/files.mjs",
-    "sha256": "1056a59e80a2688284682a284d4a8eee40de0431004fc87b0e1dcc586eb9c453"
+    "sha256": "14630c01d5d10b08cad7a629b36ebffa69f0ac888f01cd9aea803908a68a04fb"
   },
   {
     "name": "scripts/worker.mjs",
@@ -101,6 +109,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "7f10fa03f628eedb8d72014a24e3bb9f4092cb8bb8cdb88951e250ebfc92c2c8"
+    "sha256": "b1ad57d66b2848765835bb6d3a497047359aad3062c49fb34d40d0c95e90f1a5"
   }
 ]

@@ -9,10 +9,12 @@ import {connect,feishu,lark} from './transport.mjs';
 import {setup,loadSite} from './site.mjs';
 import {preparation,watch} from './worker.mjs';
 import {programPath,findTool,userPath,supported} from './platform.mjs';
+import {channels} from './channels.mjs';
 const require=createRequire(import.meta.url);
 async function main(){
   const [name,args,o]=await parse(process.argv.slice(2));
   if(name==='help'||name==='commands')return usage(args[0]);
+  if(name==='channels')return {channels,required:true,multiple:false};
   if(name==='setup'){
     if(args.length>1)throw Error('setup 只接受一个正式站首页地址。');
     return setup(args[0],lark);

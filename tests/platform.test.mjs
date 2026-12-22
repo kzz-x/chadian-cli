@@ -126,15 +126,15 @@ test('mocked identity binds requests, posts exact source and verifies a download
         case 'file-begin':assert.equal(p.body.digest,digest);return {id:'demo',partSize:2097152,parts:[]};
         case 'file-put':assert.deepEqual(Buffer.from(p.raw,'base64'),bytes);return {};
         case 'file-finish':return {ready:true};
-        case 'intake':assert.deepEqual(p.body,{project:'demo',origin:'original'});return {id:'test-draft'};
+        case 'intake':assert.deepEqual(p.body,{project:'demo',origin:'original',channel:'知危'});return {id:'test-draft',channel:'知危'};
         case 'download-file':await sink(bytes);return {bytes:bytes.length};
         default:assert.fail(p.name);
       }
     },
   }),()=> 'me');
-  assert((await execute(c,...await parse(['upload',file,'--origin','原创']))).dryRun);
+  assert((await execute(c,...await parse(['upload',file,'--origin','原创','--channel','知危']))).dryRun);
   assert.equal(calls.length,0);
-  assert.equal((await execute(c,...await parse(['upload',file,'--origin','原创','--apply']))).id,'test-draft');
+  assert.equal((await execute(c,...await parse(['upload',file,'--origin','原创','--channel','知危','--apply']))).id,'test-draft');
   const out=join(tmp,'下载 副本.html');
   await assert.rejects(saveFile(c,'download-file',[],{out},{sha256:'wrong'}));
   assert(!existsSync(out));

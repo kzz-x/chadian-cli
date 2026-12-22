@@ -75,7 +75,7 @@ test('complete folder preflight on native paths and controlled versioned downloa
   const folder=join(temp(t),'版本 1');
   mkdirSync(folder);
   const metadata={category:'案例',assetKey:'test-demo',caseSource:'原创',title:'样例',version:'v1',
-    uses:['测试'],channel:'测试',style:['测试'],format:['HTML'],usage:'示例',prompt:'测试',origin:'原创',
+    uses:['测试'],channel:'前沿部',style:['测试'],format:['HTML'],usage:'示例',prompt:'测试',origin:'原创',
     keywords:['测试'],dependencies:['无'],files:[]};
   const record={method:'fixture',assets:[]};
   const bytes=Buffer.from('sample');
@@ -97,7 +97,8 @@ test('complete folder preflight on native paths and controlled versioned downloa
     if(name==='receipt'){assert.equal(o.body.digest,sha256);return {}}
     assert.fail(name);
   }};
-  const plan=await execute(c,...await parse(['upload',folder]));
+  await assert.rejects(execute(c,...await parse(['upload',folder,'--channel','汽车部'])),{code:'CHANNEL_MISMATCH'});
+  const plan=await execute(c,...await parse(['upload',folder,'--channel','前沿部']));
   assert(plan.dryRun);assert.equal(plan.plan.files.length,3);
   const out=join(folder,'取件.html');
   const command=['download','test-demo','--stamp','v1','--out',out,'--apply'];
