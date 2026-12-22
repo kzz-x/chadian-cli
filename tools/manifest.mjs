@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 const files=[
   "SKILL.md",
   "install.ps1",
+  "install.mjs",
+  "scripts/platform.mjs",
   "references/operations.md",
   "agents/openai.yaml",
   "scripts/chadian.cmd",

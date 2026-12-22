@@ -8,6 +8,7 @@ import {resource} from './files.mjs';
 import {connect,feishu,lark} from './transport.mjs';
 import {setup,loadSite} from './site.mjs';
 import {preparation,watch} from './worker.mjs';
+import {programPath,findTool,userPath,supported} from './platform.mjs';
 const require=createRequire(import.meta.url);
 async function main(){
   const [name,args,o]=await parse(process.argv.slice(2));
@@ -17,13 +18,15 @@ async function main(){
     return setup(args[0],lark);
   }
   if(name==='doctor'){
-    const checks={node:process.version,platform:process.platform,transport:'feishu-cli-http',browserLogin:false,configured:!!loadSite()};
+    const checks={node:process.version,platform:process.platform,arch:process.arch,supported:supported(),transport:'feishu-cli-http',browserLogin:false,configured:!!loadSite()};
     for(const [name,fn] of Object.entries({
+      larkCli:()=>!!findTool('lark-cli'),
       feishu:()=>!!feishu(true),
       renderer:()=>!!require.resolve('playwright-core'),
-      ffmpeg:()=>!!execFileSync('ffmpeg',['-version'],{windowsHide:true,stdio:'pipe'}),
-      blender:()=>existsSync(process.env.CHADIAN_BLENDER||'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'),
-      chrome:()=>existsSync(process.env.CHADIAN_CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe')
+      ffmpeg:()=>!!execFileSync('ffmpeg',['-version'],{windowsHide:true,stdio:'pipe',env:{...process.env,PATH:userPath()}}),
+      ffprobe:()=>!!execFileSync('ffprobe',['-version'],{windowsHide:true,stdio:'pipe',env:{...process.env,PATH:userPath()}}),
+      blender:()=>existsSync(programPath('blender')),
+      chrome:()=>existsSync(programPath('chrome'))
     }))try{checks[name]=fn()}catch{checks[name]=false}
     return checks;
   }

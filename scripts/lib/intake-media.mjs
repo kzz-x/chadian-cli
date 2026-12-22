@@ -3,12 +3,13 @@ import {mkdtemp,writeFile,readFile,mkdir,access,copyFile} from 'node:fs/promises
 import {join,resolve,extname,basename} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
+import {programPath,userPath} from '../platform.mjs';
 export const sha=b=>createHash('sha256').update(b).digest('hex');
 const fileOf=url=>fileURLToPath(new URL(url,import.meta.url));
 const exists=async p=>p&&await access(p).then(()=>true,()=>false);
 async function run(tool,args,ms=60000){
   return new Promise((ok,fail)=>{
-    const p=spawn(tool,args,{windowsHide:true,stdio:['ignore','pipe','pipe'],timeout:ms});
+    const p=spawn(tool,args,{windowsHide:true,stdio:['ignore','pipe','pipe'],timeout:ms,env:{...process.env,PATH:userPath()}});
     let output='',errors='';
     p.stdout.on('data',b=>{output=(output+b).slice(-16000)});
     p.stderr.on('data',b=>{errors=(errors+b).slice(-2000)});
@@ -19,7 +20,7 @@ async function run(tool,args,ms=60000){
 async function htmlPreview(copy,root){
   const html=await readFile(copy,'utf8');
   if(!/<(?:!doctype|html|body|svg|canvas)\b/i.test(html)||html.includes('\0'))throw Error('HTML 文件不完整或编码不支持');
-  const exe=process.env.CHADIAN_CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe';
+  const exe=programPath('chrome');
   const {chromium}=await import(process.env.CHADIAN_PLAYWRIGHT?pathToFileURL(resolve(process.env.CHADIAN_PLAYWRIGHT)).href:'playwright-core');
   const browser=await chromium.launch({executablePath:exe,headless:true,chromiumSandbox:true,args:['--disable-background-networking']});
   const watchdog=setTimeout(()=>void browser.close().catch(()=>{}),45000);
@@ -64,7 +65,7 @@ export async function prepareMedia(bytes,name,dir){
   const blender=ext==='.blend';
   let result;
   if(blender){
-    const app=process.env.CHADIAN_BLENDER||'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe';
+    const app=programPath('blender');
     if(!await exists(app))throw Error('找不到 Blender，请配置 CHADIAN_BLENDER');
     await run(app,['--background','--factory-startup','--disable-autoexec','--offline-mode',copy,'--python-exit-code','1','--python',fileOf('intake-blender.py'),'--',root],240000);
     result=JSON.parse(await readFile(join(root,'render.json'),'utf8'));

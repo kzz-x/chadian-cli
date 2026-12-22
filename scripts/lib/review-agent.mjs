@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {backgroundDirectory} from './vault.mjs';
 import {sha} from './intake-media.mjs';
+import {userPath} from '../platform.mjs';
 
 const limit=1024*1024;
 const txt=n=>({type:'string',minLength:1,maxLength:n});
@@ -41,7 +42,10 @@ export async function resolveTool(provider,config={}){
     if(!binary)throw fail('unavailable');
     const ext=extname(binary).toLowerCase();
     if(['.mjs','.cjs'].includes(ext)){lead=[binary];binary=process.execPath}
-    else if(ext!=='.exe')throw fail('unavailable');
+    else if(process.platform==='win32'&&ext!=='.exe')throw fail('unavailable');
+    else if(process.platform==='darwin')await access(binary,1).catch(()=>{throw fail('unavailable')});
+  }else if(!binary&&process.platform==='darwin'){
+    binary=provider;
   }else if(!binary){
     const bundled=join(process.env.LOCALAPPDATA||'', 'Programs','ai.opencode.desktop','opencode-cli.exe');
     binary=provider==='codex'?'codex.exe':isAbsolute(bundled)&&await exists(bundled)?bundled:'opencode.exe';
@@ -52,7 +56,7 @@ function environment(){
   const allow=new Set(['path','pathext','systemroot','comspec','windir','userprofile','home','homedrive','homepath',
     'programfiles','programfiles(x86)','programdata','appdata','localappdata','tmp','temp','lang','username','codex_home']);
   return {...Object.fromEntries(Object.entries(process.env).filter(([k])=>allow.has(k.toLowerCase()))),
-    NO_COLOR:'1',GIT_TERMINAL_PROMPT:'0'};
+    PATH:userPath(),NO_COLOR:'1',GIT_TERMINAL_PROMPT:'0'};
 }
 function run(binary,args,input,cwd,timeout=90000){
   return new Promise((ok,reject)=>{

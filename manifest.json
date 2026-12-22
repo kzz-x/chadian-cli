@@ -5,7 +5,15 @@
   },
   {
     "name": "install.ps1",
-    "sha256": "91aec56d86fe9c99b8d83945eb2955ef1074850a67399d5a9bc33f84564934ef"
+    "sha256": "3801507d8030b8d4d8b34740a0d6dd47f6913189858fef36f65ce600044b4fbe"
+  },
+  {
+    "name": "install.mjs",
+    "sha256": "dd917e413aba568a0492f059bca688cd33a928b6e63f41c351e54f00223e6e03"
+  },
+  {
+    "name": "scripts/platform.mjs",
+    "sha256": "804f30ace1d12bd726689c28d13f25e01f1c229cdffb1d99fa08ff9b371f6159"
   },
   {
     "name": "references/operations.md",
@@ -21,7 +29,7 @@
   },
   {
     "name": "scripts/chadian.mjs",
-    "sha256": "b77b485b1cfed34acab4dbe42269d1735600cc6ed19945fb8c46b387de472585"
+    "sha256": "2d4b908c8351a48a918e0c43e497782698f7c07c75f544035447dce6dc1ef271"
   },
   {
     "name": "scripts/actions.mjs",
@@ -33,7 +41,7 @@
   },
   {
     "name": "scripts/transport.mjs",
-    "sha256": "e57137cdb4ed9fbac3f143fc9e02b95a6626a23f400575362242c62130f36f7c"
+    "sha256": "4b7a10c5232e8de995d761a9697b68d93a08603fef6f87fa0411843b21555295"
   },
   {
     "name": "scripts/files.mjs",
@@ -49,11 +57,11 @@
   },
   {
     "name": "scripts/package.json",
-    "sha256": "cd9679999f94bbcdec8cb6bb77eee93e91eccbe9e77c041b0a2eac0b977e9bba"
+    "sha256": "9ba74fa2fa4cdb6c088e33af86aa39a10f76279f89f2df1069fb3e686f39662f"
   },
   {
     "name": "scripts/package-lock.json",
-    "sha256": "ecab81b268aed39eab53cc3947fc3d61fed24fa890e2ecdad7c521b8a273e8ca"
+    "sha256": "991ee5a15431aa4ccdffc9b13ce91d781c98b403e535a2cc6e84abf6ae6076a9"
   },
   {
     "name": "scripts/lib/manifest.mjs",
@@ -65,7 +73,7 @@
   },
   {
     "name": "scripts/lib/intake-media.mjs",
-    "sha256": "e05272b47c6e69d98fb04d3fca587231751392e510fe7625b38be472bba1036e"
+    "sha256": "52bb169cf407fef96047c6e7df9f2e883bbfed2b869bd7cd6f9ba18cbf306b9c"
   },
   {
     "name": "scripts/lib/intake-blender.py",
@@ -73,7 +81,7 @@
   },
   {
     "name": "scripts/lib/review-agent.mjs",
-    "sha256": "57d9e89be054102beb8fe117fd5507b68bf7136108e6dbdfde88b2ac3f13772a"
+    "sha256": "9383cb3d4c40734793811d61b26970211b9f76cbf0042126751f0f0315fe7b41"
   },
   {
     "name": "scripts/lib/vault.mjs",

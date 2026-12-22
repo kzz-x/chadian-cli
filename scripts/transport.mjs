@@ -1,5 +1,5 @@
 // HTTPS and the locally authorized lark-cli only. No exported OAuth tokens or browser profile.
-import {execFileSync} from 'node:child_process';
+import {findTool,runTool,userPath} from './platform.mjs';
 import {createHash,randomBytes} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {mkdtemp,writeFile,unlink,rmdir} from 'node:fs/promises';
@@ -12,14 +12,14 @@ export const hash=x=>createHash('sha256').update(x).digest('hex');
 function fail(message,code='NETWORK'){return Object.assign(Error(message),{code})}
 export function lark(args,cwd=here){
   if(!args.every(x=>x==='差点后期'||/^[\w.+:/=-]+$/.test(x)))throw fail('飞书命令参数不正确。','ARGS');
-  const env={...process.env};
+  const env={...process.env,PATH:userPath()};
+  const executable=findTool('lark-cli',env);
   if(/^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(env.HTTPS_PROXY||''))
     env.NO_PROXY=[env.NO_PROXY,'open.feishu.cn'].filter(Boolean).join(',');
   const opts={encoding:'utf8',windowsHide:true,timeout:240000,maxBuffer:2097152,cwd,env,stdio:['ignore','pipe','pipe']};
   let v;
   try{
-    const text=process.platform==='win32'?execFileSync(join(process.env.SystemRoot,'System32','cmd.exe'),['/d','/s','/c','lark-cli.cmd '+args.join(' ')],opts):
-        execFileSync('lark-cli',args,opts);
+    const text=runTool(executable,args,opts);
     v=JSON.parse(text);
   }catch(e){
     let error;try{error=JSON.parse(e.stdout||e.stderr).error}catch{}
