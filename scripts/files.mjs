@@ -48,7 +48,7 @@ async function stage(client,path,meta){
   return {id:f.id,digest:meta.digest,bytes:meta.bytes,existing:f.existing};
 }
 export async function upload(c,file,o,onlyStage=false){
-  const channel=onlyStage?undefined:requireChannel(o.channel);
+  const channel=requireChannel(o.channel);
   const path=resolve(file);
   if(!onlyStage&&(await lstat(path)).isDirectory())return fullFolder(c,path,o);
   const meta=await describe(path,onlyStage?o.role||'project':'project');

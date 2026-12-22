@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {routes,address,site} from './routes.mjs';
 import {download,upload,saveFile} from './files.mjs';
-import {bindChannel} from './channels.mjs';
+import {bindChannel,sameChannel} from './channels.mjs';
 const kinds=new Set(['draft','package','change']);
 const grades=new Map([['原创','original'],['复刻','recreated'],['复刻+原创','mixed'],['复刻＋原创','mixed'],['original','original'],['recreated','recreated'],['mixed','mixed']]);
 const sensitive=new Set(['member-set','remove','removal-authorize','reconcile','reviewer-set','archive','revoke','background-revoke','drive-disconnect','import','publish-ready','draft-state','package-state','change-state','agent-hint','task-decision','package-create','change-run','change-step','package-step','package-run','attribution','verified-preview','admin-listing','listing','grade','patch','verify-feature','web-task','suggest','drive-revision']);
@@ -13,7 +13,7 @@ export const help={
   verify:'核对身份、角色、卡片、检索、待审和后台状态，业务只读',login:'用已有飞书 CLI 授权核实本人，无登录窗口',logout:'只显示临时授权状态，不退出飞书',doctor:'检查环境与飞书 CLI 授权',
   show:'<资产 ID 或站号> 回读卡片',preview:'<ID> --out 文件',poster:'<ID> --out 文件',
   channels:'列出全部投稿频道，不联网、不默认选择',
-  upload:'<文件> --channel 频道 --origin 原创|复刻 或 <完整目录> --channel 频道 [--publish]',stage:'<文件> --role project|preview|poster',
+  upload:'<文件> --channel 频道 --origin 原创|复刻 或 <完整目录> --channel 频道 [--publish]',stage:'<文件> --channel 频道 --role project|preview|poster',
   download:'<ID> [--stamp 版本] --out 文件 [--ack] --apply',
   review:'<原单号> --kind draft|package|change',
   approve:'<原单号> --kind 类型 --revision 数字 --screened --apply',
@@ -81,9 +81,12 @@ async function decision(c,name,id,o){
   valid(d.id===id,'原单不匹配。');
   if(name==='review')return d;
   const approve=name==='approve',prepared=d.preparation?.state==='ready';
-  const summary={id,kind:o.kind,title:d.title,author:d.author,revision:d.revision,version:d.version,state:d.state,prepared};
+  const channel=d.channel??d.tags?.频道??d.form?.channel??d.preparation?.channel;
+  const summary={id,kind:o.kind,title:d.title,author:d.author,revision:d.revision,version:d.version,state:d.state,prepared,channel};
+  if(d.quickIntake&&!d.channel)summary.channelNote='原单未登记频道，请先向投稿人确认。';
   valid(!d.own&&(d.actionable===true||d.canReview===true),'不可审核本人稿件、已处理稿件或未获准的投稿。');
   if(approve&&d.quickIntake&&!prepared)throw Error('极简投稿尚未准备好，不能按成品发布。');
+  if(approve&&prepared&&d.channel)sameChannel(d.channel,d.preparation.channel);
   if(!o.apply)return preview(name,id,summary);
   valid(String(d.revision)===o.revision&&Number.isSafeInteger(d.revision),'请核对最新原单，并提供对应 --revision。');
   valid(!approve||o.screened,'必须核对过原工程、预览与使用范围后再加 --screened。');

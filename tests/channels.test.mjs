@@ -25,5 +25,16 @@ test('channel selection is required even before auth, file staging or submission
   }
   await assert.rejects(parse(['intake','--data','{"channel":"汽车部"}']),{code:'CHANNEL_REQUIRED'});
   await assert.rejects(parse(['import','--data','{"intakeId":"existing"}','--channel','游戏部']));
+  await assert.rejects(parse(['import','--data','{"intakeId":"existing","channel":"游戏部"}']));
+  for(const cmd of ['stage','file-begin','draft-save'])await assert.rejects(parse([cmd]),{code:'CHANNEL_REQUIRED'});
   assert.equal((await parse(['import','--data','{"intakeId":"existing"}']))[2].channel,undefined);
+});
+test('approval preview displays the original channel and refuses stale prepared tags',async()=>{
+  const {execute}=await import('../scripts/actions.mjs');
+  const d={id:'t',own:false,actionable:true,quickIntake:true,channel:'游戏部',preparation:{state:'ready',channel:['游戏部']}};
+  const c={call:async n=>{assert.equal(n,'draft');return d}};
+  const cmd=await parse(['approve','t','--kind','draft']);
+  assert.equal((await execute(c,...cmd)).channel,'游戏部');
+  d.preparation.channel=['前沿部'];
+  await assert.rejects(execute(c,...cmd),{code:'CHANNEL_MISMATCH'});
 });

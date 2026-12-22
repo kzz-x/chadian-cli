@@ -17,11 +17,11 @@
   },
   {
     "name": "scripts/channels.mjs",
-    "sha256": "70b72112e4d33914ea1049314a035a7653ab513579b1d7546360d277aa3b29f8"
+    "sha256": "a42e31be8f77a53fb89c2faefde981f75152878d4a8471830ec8afa7ad9d5834"
   },
   {
     "name": "references/operations.md",
-    "sha256": "eacc83a20040660ba8a11e2bd9844e9f3be2eba3e52a9756ec1ede5ec70d4829"
+    "sha256": "df62811ad1a61ceaedf1aae4199ac66be7042b97ed9c46eb43d59ea15d656ff2"
   },
   {
     "name": "references/publishing.md",
@@ -41,7 +41,7 @@
   },
   {
     "name": "scripts/actions.mjs",
-    "sha256": "3847481ce3bd36859a92fca71baa8f9547796366a7dabd1927e332a152a1c37b"
+    "sha256": "a4c824623397d40ee1253934e75fa3bb1e9df9a05da656986a2d1188be53388e"
   },
   {
     "name": "scripts/routes.mjs",
@@ -53,7 +53,7 @@
   },
   {
     "name": "scripts/files.mjs",
-    "sha256": "14630c01d5d10b08cad7a629b36ebffa69f0ac888f01cd9aea803908a68a04fb"
+    "sha256": "f8fec31ddf0e62f541eff1376d07a5423cd1f277329a10a044a34052d12e6756"
   },
   {
     "name": "scripts/worker.mjs",
