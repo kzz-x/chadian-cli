@@ -102,6 +102,7 @@ function main(){
   if(!supported())throw Error('支持 macOS 或 Windows 上的 x64 和 arm64 Node.js。');
   const {dest,status}=install(o.target.toLowerCase(),o.upgrade,o['with-renderer']);
   const entry=join(dest,'scripts','chadian.mjs');
+  if(!o['with-renderer'])console.log('标准版 Agent 默认备份升级和记录成功产出（仅元数据，不传文件）。可在复制提示词时分别取消或直接告知 Agent。');
   console.log([status,process.platform,process.arch,dest].join(' '));
   console.log('node "'+entry+'" doctor');
   console.log('node "'+entry+'" verify');

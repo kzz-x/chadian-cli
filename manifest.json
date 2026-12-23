@@ -1,7 +1,7 @@
 [
   {
     "name": "SKILL.md",
-    "sha256": "dd42487bd8343a0aa82efd4d9064ee57b545ee1c51287ca64ea06b22d07bbf60"
+    "sha256": "60847299330671439defa5b0f31e1e4d0cc1dbc53dee90ac259efc25d3cd6087"
   },
   {
     "name": "install.ps1",
@@ -9,7 +9,7 @@
   },
   {
     "name": "install.mjs",
-    "sha256": "dd917e413aba568a0492f059bca688cd33a928b6e63f41c351e54f00223e6e03"
+    "sha256": "f15f477810ad19c994d22340f80121722126672c1bf8f7de9dbf09b2f85b7783"
   },
   {
     "name": "scripts/platform.mjs",
@@ -73,11 +73,11 @@
   },
   {
     "name": "scripts/package.json",
-    "sha256": "90ec1ac4daf62ed9fca84606bab0ec6d4037e5c7801e7abc00e97e894ae587cc"
+    "sha256": "7cb795e5eaf996bd3f6ab67d3cb1c5531b814eeb39e8daa5cb481341081f433d"
   },
   {
     "name": "scripts/package-lock.json",
-    "sha256": "5f45029de0e5a891faef04e6e0375c2de5e7a4c3c948a63c7b7c40aadd7bd4ec"
+    "sha256": "ab6702225c0968a2211a009cf13a01e94f9de30de79d3f5ee0e1a9623aef297b"
   },
   {
     "name": "scripts/lib/manifest.mjs",
@@ -113,6 +113,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "1a52bfd6c5c97194491598f34f1e3b3d8acd71423f4d9cf3759a681d0c0e8122"
+    "sha256": "03c0b5a297b04772369dbee82bd80252650422af19d532cef077031c4bda3528"
   }
 ]
