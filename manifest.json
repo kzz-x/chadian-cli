@@ -45,7 +45,7 @@
   },
   {
     "name": "scripts/usage.mjs",
-    "sha256": "b0dcd8b2fcd3e81ec30a00db40d89ae01ac88f877a5ffd58e9b615066c5ad389"
+    "sha256": "e14c43ae62c3d4e6f35b7026c4185f35e539d56964f502fd1ef69efe8c9d8ccf"
   },
   {
     "name": "scripts/routes.mjs",
@@ -73,11 +73,11 @@
   },
   {
     "name": "scripts/package.json",
-    "sha256": "6960d87049b2a551fe26a306574a99375d97d3e9af9dec9a0d5ccaa81134b5ea"
+    "sha256": "90ec1ac4daf62ed9fca84606bab0ec6d4037e5c7801e7abc00e97e894ae587cc"
   },
   {
     "name": "scripts/package-lock.json",
-    "sha256": "5fa68ab5298ed8663b94552f30124219408739d98326b5c7baba8c9313d884bf"
+    "sha256": "5f45029de0e5a891faef04e6e0375c2de5e7a4c3c948a63c7b7c40aadd7bd4ec"
   },
   {
     "name": "scripts/lib/manifest.mjs",
@@ -113,6 +113,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "9998af91cdffdd6957a69c554e31df0f78e890d77c25a320c0504686356c847c"
+    "sha256": "a193e7e86340f7df3ad47d6825a2899aa5d21f02db77cd632af83a912bb22601"
   }
 ]

@@ -42,8 +42,10 @@ export async function begin(o){
   if(!o.project&&!o.result)return;
   const {root,dir}=await folder(o.project);
   if(!o.result)throw Error('请指定 --result 预计产物路径。');
-  const path=resolve(o.result),result=within(root,path);
-  if(path===resolve(o.out))throw Error('产物不能覆盖原件。');
+  // Keep the user's spelling for the relative path (macOS /var and Windows short names).
+  // inspect() separately checks the physical destination against the canonical root.
+  const result=within(resolve(o.project),resolve(o.result)),path=resolve(root,result);
+  if(resolve(o.result)===resolve(o.out))throw Error('产物不能覆盖原件。');
   let before=null;
   try{before=(await inspect(root,path)).digest}catch(e){if(e.code!=='ENOENT')throw e}
   await mkdir(dir,{recursive:true,mode:0o700});

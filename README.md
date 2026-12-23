@@ -17,12 +17,12 @@
 准备好 Node.js 22.12 或更高版本，以及已用本人账号授权的 [飞书 CLI](https://www.npmjs.com/package/@larksuite/cli)。先用 `node --version` 和 `lark-cli --version` 核对。在 macOS 终端和 Windows PowerShell 中使用同一组命令。
 
 ```sh
-git clone --depth 1 --branch v1.6.0 https://github.com/kzz-x/chadian-cli.git
+git clone --depth 1 --branch v1.6.1 https://github.com/kzz-x/chadian-cli.git
 cd chadian-cli
 node install.mjs --target agy --verify
 ```
 
-没有 Git 时可[下载 ZIP](https://github.com/kzz-x/chadian-cli/releases/download/v1.6.0/chadian-cli-v1.6.0.zip)，完整解压，在包含 `install.mjs` 的目录执行最后一行。安装到其他 Agent 时，将 `agy` 替换为下表中的参数。只需装一处。
+没有 Git 时可[下载 ZIP](https://github.com/kzz-x/chadian-cli/releases/download/v1.6.1/chadian-cli-v1.6.1.zip)，完整解压，在包含 `install.mjs` 的目录执行最后一行。安装到其他 Agent 时，将 `agy` 替换为下表中的参数。只需装一处。
 
 | 使用环境 | 参数 | 默认位置 |
 | --- | --- | --- |
