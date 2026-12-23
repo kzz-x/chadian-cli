@@ -13,6 +13,7 @@ const files=[
   "scripts/chadian.cmd",
   "scripts/chadian.mjs",
   "scripts/actions.mjs",
+  "scripts/usage.mjs",
   "scripts/routes.mjs",
   "scripts/transport.mjs",
   "scripts/files.mjs",

@@ -8,17 +8,21 @@
 
 > 从 https://github.com/kzz-x/chadian-cli 的最新正式版安装 chadian-cli 到你自己的技能目录。用我这台电脑已有的飞书 CLI 本人授权运行 verify，告诉我能否投稿。已有版本先核对再升级，不动本地修改，不开后台，不改业务数据。
 
+## 使用模板
+
+从站内「复制给 AI」或「复制调用提示词」交办，首次可勾选允许记录成功产出。Agent 用本人的权限取件并核实下载，制作完成后运行 `use`。关闭授权后新提示词只记录核实下载。统计不上传原件、成片、文件名或路径。直接从网盘取件没有 CLI 下载回执。
+
 ## 手动安装
 
 准备好 Node.js 22.12 或更高版本，以及已用本人账号授权的 [飞书 CLI](https://www.npmjs.com/package/@larksuite/cli)。先用 `node --version` 和 `lark-cli --version` 核对。在 macOS 终端和 Windows PowerShell 中使用同一组命令。
 
 ```sh
-git clone --depth 1 --branch v1.3.0 https://github.com/kzz-x/chadian-cli.git
+git clone --depth 1 --branch v1.6.0 https://github.com/kzz-x/chadian-cli.git
 cd chadian-cli
 node install.mjs --target agy --verify
 ```
 
-没有 Git 时可[下载 ZIP](https://github.com/kzz-x/chadian-cli/releases/download/v1.3.0/chadian-cli-v1.3.0.zip)，完整解压，在包含 `install.mjs` 的目录执行最后一行。安装到其他 Agent 时，将 `agy` 替换为下表中的参数。只需装一处。
+没有 Git 时可[下载 ZIP](https://github.com/kzz-x/chadian-cli/releases/download/v1.6.0/chadian-cli-v1.6.0.zip)，完整解压，在包含 `install.mjs` 的目录执行最后一行。安装到其他 Agent 时，将 `agy` 替换为下表中的参数。只需装一处。
 
 | 使用环境 | 参数 | 默认位置 |
 | --- | --- | --- |

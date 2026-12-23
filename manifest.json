@@ -1,7 +1,7 @@
 [
   {
     "name": "SKILL.md",
-    "sha256": "3b18a95d328777746640445710880297677c16f68e5c2aded42922fbad8ddd87"
+    "sha256": "979e94841ec108c9d5dd52d8fd17cce5dc56772f1fead0818c3d0744ac60980e"
   },
   {
     "name": "install.ps1",
@@ -41,7 +41,11 @@
   },
   {
     "name": "scripts/actions.mjs",
-    "sha256": "a4c824623397d40ee1253934e75fa3bb1e9df9a05da656986a2d1188be53388e"
+    "sha256": "4978578390845b0f67e2f442b31d7e0c46d8a467691ffaf223e3f21901106fb4"
+  },
+  {
+    "name": "scripts/usage.mjs",
+    "sha256": "b0dcd8b2fcd3e81ec30a00db40d89ae01ac88f877a5ffd58e9b615066c5ad389"
   },
   {
     "name": "scripts/routes.mjs",
@@ -53,7 +57,7 @@
   },
   {
     "name": "scripts/files.mjs",
-    "sha256": "f8fec31ddf0e62f541eff1376d07a5423cd1f277329a10a044a34052d12e6756"
+    "sha256": "26e9d0474496b95da1012a0fbbc089cb5d42a3b615e4b32de9564d4950e299ec"
   },
   {
     "name": "scripts/worker.mjs",
@@ -69,11 +73,11 @@
   },
   {
     "name": "scripts/package.json",
-    "sha256": "9ba74fa2fa4cdb6c088e33af86aa39a10f76279f89f2df1069fb3e686f39662f"
+    "sha256": "6960d87049b2a551fe26a306574a99375d97d3e9af9dec9a0d5ccaa81134b5ea"
   },
   {
     "name": "scripts/package-lock.json",
-    "sha256": "991ee5a15431aa4ccdffc9b13ce91d781c98b403e535a2cc6e84abf6ae6076a9"
+    "sha256": "5fa68ab5298ed8663b94552f30124219408739d98326b5c7baba8c9313d884bf"
   },
   {
     "name": "scripts/lib/manifest.mjs",
@@ -109,6 +113,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "b1ad57d66b2848765835bb6d3a497047359aad3062c49fb34d40d0c95e90f1a5"
+    "sha256": "9998af91cdffdd6957a69c554e31df0f78e890d77c25a320c0504686356c847c"
   }
 ]

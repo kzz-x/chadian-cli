@@ -1,3 +1,4 @@
+import {finish} from './usage.mjs';
 import {readFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {routes,address,site} from './routes.mjs';
@@ -7,14 +8,15 @@ const kinds=new Set(['draft','package','change']);
 const grades=new Map([['原创','original'],['复刻','recreated'],['复刻+原创','mixed'],['复刻＋原创','mixed'],['original','original'],['recreated','recreated'],['mixed','mixed']]);
 const sensitive=new Set(['member-set','remove','removal-authorize','reconcile','reviewer-set','archive','revoke','background-revoke','drive-disconnect','import','publish-ready','draft-state','package-state','change-state','agent-hint','task-decision','package-create','change-run','change-step','package-step','package-run','attribution','verified-preview','admin-listing','listing','grade','patch','verify-feature','web-task','suggest','drive-revision']);
 const bool=['apply','publish','ack','screened','replace','all','json','help'];
-const val=['data','query','out','kind','stamp','revision','note','grade','parts','origin','channel','id','role','confirm','provider','offset','limit','file','etag','token','q'];
+const val=['project','result','data','query','out','kind','stamp','revision','note','grade','parts','origin','channel','id','role','confirm','provider','offset','limit','file','etag','token','q'];
 export const help={
   setup:'[站点首页地址] 自动查找正式站或核实指定地址，配置仅保存在本机用户目录',
   verify:'核对身份、角色、卡片、检索、待审和后台状态，业务只读',login:'用已有飞书 CLI 授权核实本人，无登录窗口',logout:'只显示临时授权状态，不退出飞书',doctor:'检查环境与飞书 CLI 授权',
   show:'<资产 ID 或站号> 回读卡片',preview:'<ID> --out 文件',poster:'<ID> --out 文件',
   channels:'列出全部投稿频道，不联网、不默认选择',
   upload:'<文件> --channel 频道 --origin 原创|复刻 或 <完整目录> --channel 频道 [--publish]',stage:'<文件> --channel 频道 --role project|preview|poster',
-  download:'<ID> [--stamp 版本] --out 文件 [--ack] --apply',
+  download:'<ID> [--stamp 版本] --out 文件 [--ack] [--project 项目目录 --result 预计产物路径] --apply',
+  use:'<下载回执ID> --project 项目目录 [--apply] 仅获准并制作成功后核对新产物',
   review:'<原单号> --kind draft|package|change',
   approve:'<原单号> --kind 类型 --revision 数字 --screened --apply',
   reject:'<原单号> --kind 类型 --revision 数字 --note 原因 --apply',
@@ -156,6 +158,7 @@ async function verify(c){
   return result;
 }
 export async function execute(c,name,args,o){
+  if(name==='use')return finish(c,args,o);
   if(name==='verify'){
     valid(!o.apply&&!args.length,'verify 仅用于只读验收。');
     return verify(c);

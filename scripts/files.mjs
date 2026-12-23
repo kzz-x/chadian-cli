@@ -1,3 +1,4 @@
+import {begin,remember} from './usage.mjs';
 import {constants,createReadStream,existsSync} from 'node:fs';
 import {copyFile,mkdir,open,lstat,link,unlink,readFile,mkdtemp,rmdir,realpath} from 'node:fs/promises';
 import {resolve,join,extname,dirname,basename} from 'node:path';
@@ -136,6 +137,8 @@ export async function download(c,key,o){
   if(limits&&!o.ack)return {blocked:true,asset:key,stamp:src.stamp,limits,reason:'请核对限制，确认后加 --ack。'};
   if(!o.apply)return {dryRun:true,source:src,limits,out:o.out};
   if(!o.out||existsSync(resolve(o.out)))throw Error('请指定新的 --out 文件。');
+  if((o.project||o.result)&&src.caseUsage&&src.caseUsage.kind!=='original')throw Error('参考或部分原创案例不登记整版使用，请按原限制取用。');
+  const task=await begin(o);
   const id=randomUUID(),receipt=await c.call('request',[],{body:{id,asset:key,stamp:src.stamp}});
   const current=receipt.source;
   if(receipt.id!==id||current.asset!==key||current.stamp!==src.stamp||current.file?.url!==src.file.url||
@@ -152,6 +155,9 @@ export async function download(c,key,o){
     saved=await saveFile(c,'download-file',[key],{query:{stamp:src.stamp},out:o.out},meta);
   }
   const proof={id,kind:'download',bytes:saved.bytes,digest:saved.digest,completedAt:new Date().toISOString()};
+  if(task){
+    try{saved.usage=await remember(task,proof)}catch{saved.usageWarning='未保存任务，保留下载，不重取。'}
+  }
   try{await c.call('receipt',[],{body:proof})}
   catch{return {...saved,limits,receiptPending:proof,warning:'已下载，回执未确认。只补回执。'}}
   return {...saved,asset:key,version:src.version,stamp:src.stamp,limits,receipt:id};
