@@ -38,7 +38,7 @@ node install.mjs --target agy --verify
 
 ## 第一次使用
 
-重新加载技能后，可以对 Agent 说「用 chadian-cli 搜索芯片，只展示前五项，不下载、不改数据」。
+重新加载技能后，不用打斜杠。可以说「在差点后期资源库找玻璃模板」「查一下差点资源库里我的投稿进度」，也可以说「用 chadian-cli 搜索芯片，只展示前五项，不下载、不改数据」。差点后期、差点后期妙搭、差点资产库等称呼都指向同一技能；只有名称没有具体操作时，Agent 先问，不擅自执行。
 
 若 Agent 未识别技能，可在安装目录运行 `node scripts/chadian.mjs doctor` 和 `node scripts/chadian.mjs verify`。首次连接在本人可见的应用中匹配正式站。若返回 `SITE`，向团队获取正式站首页地址，再运行 `node scripts/chadian.mjs setup "正式站首页地址"`。
 

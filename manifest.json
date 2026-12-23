@@ -1,7 +1,7 @@
 [
   {
     "name": "SKILL.md",
-    "sha256": "979e94841ec108c9d5dd52d8fd17cce5dc56772f1fead0818c3d0744ac60980e"
+    "sha256": "dd42487bd8343a0aa82efd4d9064ee57b545ee1c51287ca64ea06b22d07bbf60"
   },
   {
     "name": "install.ps1",
@@ -113,6 +113,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "a193e7e86340f7df3ad47d6825a2899aa5d21f02db77cd632af83a912bb22601"
+    "sha256": "1a52bfd6c5c97194491598f34f1e3b3d8acd71423f4d9cf3759a681d0c0e8122"
   }
 ]
