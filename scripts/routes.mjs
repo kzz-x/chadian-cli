@@ -41,6 +41,14 @@ members GET members 角色成员
 people GET people 检索可见人员
 member-set POST members 更改成员角色
 `);
+section('api/studio/team/',`
+recommend GET recommend 任务推荐，按贴题程度与本人收藏等选卡
+rank GET rank 团队排行榜，可选指标与时间
+reactions GET mine 本人点赞
+like POST likes/:key 点赞，团队看总数，Kai可查看姓名
+unlike POST likes/:key 取消点赞
+insights GET insights 仅本人数据中心，默认排除本人
+`);
 section('api/studio/library/',`
 grade POST case-grade/:key 案例分级和可用范围
 listing POST listing/:key 上架或下架

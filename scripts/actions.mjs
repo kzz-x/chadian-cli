@@ -8,8 +8,11 @@ const kinds=new Set(['draft','package','change']);
 const grades=new Map([['原创','original'],['复刻','recreated'],['复刻+原创','mixed'],['复刻＋原创','mixed'],['original','original'],['recreated','recreated'],['mixed','mixed']]);
 const sensitive=new Set(['member-set','remove','removal-authorize','reconcile','reviewer-set','archive','revoke','background-revoke','drive-disconnect','import','publish-ready','draft-state','package-state','change-state','agent-hint','task-decision','package-create','change-run','change-step','package-step','package-run','attribution','verified-preview','admin-listing','listing','grade','patch','verify-feature','web-task','suggest','drive-revision']);
 const bool=['apply','publish','ack','screened','replace','all','json','help'];
-const val=['project','result','data','query','out','kind','stamp','revision','note','grade','parts','origin','channel','id','role','confirm','provider','offset','limit','file','etag','token','q'];
+const val=['agent','metric','period','category','purpose','project','result','data','query','out','kind','stamp','revision','note','grade','parts','origin','channel','id','role','confirm','provider','offset','limit','file','etag','token','q'];
 export const help={
+  recommend:'需求关键词 [--category 模板] [--agent Codex] 中文说明、固定版本与取用范围',
+  rank:'--metric people|uses|downloads|clicks|likes|favorites --period week|month|all [--category 模板] [--purpose 用途]',
+  like:'<稳定 ID> [--apply] 点赞。团队可见总数，Kai 可查看姓名。',unlike:'<稳定 ID> [--apply] 取消点赞',
   setup:'[站点首页地址] 自动查找正式站或核实指定地址，配置仅保存在本机用户目录',
   verify:'核对身份、角色、卡片、检索、待审和后台状态，业务只读',login:'用已有飞书 CLI 授权核实本人，无登录窗口',logout:'只显示临时授权状态，不退出飞书',doctor:'检查环境与飞书 CLI 授权',
   show:'<资产 ID 或站号> 回读卡片',preview:'<ID> --out 文件',poster:'<ID> --out 文件',
@@ -45,6 +48,8 @@ export async function parse(argv){
   if(tokens.filter(t=>t.kind==='option'&&t.name==='channel').length>1)throw Object.assign(Error('每次投稿只能选择一个频道。'),{code:'CHANNEL_REQUIRED'});
   o.body=await json(o.data);o.query=await json(o.query);
   for(const k of ['offset','limit','q','stamp'])if(o[k]!==undefined)o.query[k]=o[k];
+  if(o.agent&&!['Codex','OpenCode','AGY','Agent'].includes(o.agent))throw Error('请使用实际代办工具 Codex、AGY、OpenCode 或 Agent。');
+  if(['recommend','rank'].includes(name))for(const k of ['metric','period','category','purpose','channel'])if(o[k])o.query[k]=o[k];
   if(o.help)return ['help',[name],o];
   bindChannel(name,o);
   return [name,args,o];
@@ -185,7 +190,15 @@ export async function execute(c,name,args,o){
     return {key,...r};
   }
   if(name==='upload'||name==='stage')return upload(c,id,o,name==='stage');
-  if(name==='search'&&args.length){o.query.q=args.join(' ');args=[]}
+  if(name==='like'||name==='unlike'){
+    valid(args.length===1&&id&&!/^#?\d+$/.test(id),'请核对稳定资产 ID。');
+    o.body={liked:name==='like'};
+    if(!o.apply)return preview(name,id,{...o.body,notice:'团队可见总数，Kai 可查看姓名。'});
+    return c.call(name,[id],{body:o.body});
+  }
+  if(name==='insights')valid(c.brief.admin&&!o.agent,'需本人管理员权限，不可代办。');
+  if(['recommend','rank','search'].includes(name)&&args.length){o.query.q=args.join(' ');args=[]}
+  if(['recommend','rank'].includes(name))return c.call(name,[],{query:o.query});
   if(name==='pending'&&!o.all)o.query.pending='1';
   if(name==='cards'&&args.length){o.query.id=args;args=[]}
   valid(Object.hasOwn(routes,name)&&!name.startsWith('_'),'未知命令，请运行 chadian help。');

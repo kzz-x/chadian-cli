@@ -1,7 +1,7 @@
 [
   {
     "name": "SKILL.md",
-    "sha256": "60847299330671439defa5b0f31e1e4d0cc1dbc53dee90ac259efc25d3cd6087"
+    "sha256": "52e006e1d68eea2f92eb8f94e51b66c5198ceb3e29dbd1968726463569497b4a"
   },
   {
     "name": "install.ps1",
@@ -13,7 +13,7 @@
   },
   {
     "name": "scripts/platform.mjs",
-    "sha256": "804f30ace1d12bd726689c28d13f25e01f1c229cdffb1d99fa08ff9b371f6159"
+    "sha256": "90affa528f8481faba5e58a97a5c793f29acbce721242e576cbe6f6dec76d178"
   },
   {
     "name": "scripts/channels.mjs",
@@ -21,7 +21,7 @@
   },
   {
     "name": "references/operations.md",
-    "sha256": "df62811ad1a61ceaedf1aae4199ac66be7042b97ed9c46eb43d59ea15d656ff2"
+    "sha256": "cab6a5f382df2b85bf183b2f63d5af198e1a2dd55ceb0f69a9ff94892dce4eef"
   },
   {
     "name": "references/publishing.md",
@@ -37,11 +37,11 @@
   },
   {
     "name": "scripts/chadian.mjs",
-    "sha256": "730980f7e7c40bec794893b82d5613be5a3a79de8108f4d17897d75eb90631f4"
+    "sha256": "39bf0a7d207e4463f17cfa3ffdaab010828731506842567bdc43d399e2c25094"
   },
   {
     "name": "scripts/actions.mjs",
-    "sha256": "4978578390845b0f67e2f442b31d7e0c46d8a467691ffaf223e3f21901106fb4"
+    "sha256": "37607d5364df15227e39b50663e9dcc5da74980bc39715b25672a67a7fd8fa7d"
   },
   {
     "name": "scripts/usage.mjs",
@@ -49,11 +49,11 @@
   },
   {
     "name": "scripts/routes.mjs",
-    "sha256": "0d9b29df1fd9af829d9f1a7f464d2c63789e596e0065f6355021e75aa0a5aee2"
+    "sha256": "867860219386f194bc6486c1705f63cbeba7830f6d497f3b8892d00decd3d0e8"
   },
   {
     "name": "scripts/transport.mjs",
-    "sha256": "4b7a10c5232e8de995d761a9697b68d93a08603fef6f87fa0411843b21555295"
+    "sha256": "2bc6600fdd803a92833ec26785d66bf3a11e9478735feb292a570b91d5453e03"
   },
   {
     "name": "scripts/files.mjs",
@@ -73,11 +73,11 @@
   },
   {
     "name": "scripts/package.json",
-    "sha256": "7cb795e5eaf996bd3f6ab67d3cb1c5531b814eeb39e8daa5cb481341081f433d"
+    "sha256": "7dd016b5f9d43456f1c04855eda8fc873c62e45d63aa04dbb9164985bc4dc71e"
   },
   {
     "name": "scripts/package-lock.json",
-    "sha256": "ab6702225c0968a2211a009cf13a01e94f9de30de79d3f5ee0e1a9623aef297b"
+    "sha256": "5fcff13a7690e21c70c9b1b5df12f19ee631bdd99172ddcc7397edd245ef57d1"
   },
   {
     "name": "scripts/lib/manifest.mjs",
@@ -113,6 +113,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "03c0b5a297b04772369dbee82bd80252650422af19d532cef077031c4bda3528"
+    "sha256": "734c531a8711eb1ed618560ed8b9c8bab3ef4af9d117a190526f478cabf2e86d"
   }
 ]

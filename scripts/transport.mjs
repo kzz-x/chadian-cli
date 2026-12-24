@@ -115,6 +115,7 @@ async function transport(){
     const headers={...csrf,'X-Chadian-CLI':path,Authorization:'Bearer cd2.'+secret,Origin:new URL(site).origin,Referer:site,
       'Cache-Control':'no-store',Accept:sink?'*/*':'application/json'};
     if(binding)headers['X-Chadian-Bound']=binding;
+    if(p.agent)headers['X-Chadian-Agent']=p.agent;
     if(name==='whoami')headers['X-Chadian-Client']=client;
     if(proof&&name.startsWith('_'))headers['X-Catalog-Terminal']=proof;
     let body;
@@ -128,7 +129,7 @@ async function transport(){
   };
   return {request,close};
 }
-export async function connect(mode,open=transport,identify=feishu){
+export async function connect(mode,open=transport,identify=feishu,agent=undefined){
   if(mode==='logout')return {close:async()=>{}};
   const expected=identify(true);
   const http=await open();
@@ -144,7 +145,7 @@ export async function connect(mode,open=transport,identify=feishu){
     return {brief,binding,check,call:(name,args=[],options={})=>{
       if(routes[name]?.verb!=='GET')check();
       const {query,body,raw,proof,sink}=options;
-      return http.request({name,args,query,body,raw,proof,binding},sink);
+      return http.request({name,args,query,body,raw,proof,binding,agent},sink);
     },close};
   }catch(e){await close();throw e}
 }

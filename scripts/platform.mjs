@@ -57,7 +57,7 @@ export function findTool(name,env=process.env){
 // Windows npm wrappers require cmd. All switches and values passed to it are fixed or allowlisted.
 export function runTool(file,args,opts){
   if(process.platform!=='win32'||!file.toLowerCase().endsWith('.cmd'))return execFileSync(file,args,opts);
-  if(!isAbsolute(file)||/["%\r\n]/.test(file)||!args.every(a=>a==='差点后期'||/^[\w.+:/=-]+$/.test(a)))
+  if(!isAbsolute(file)||/["%\r\n]/.test(file)||!args.every(a=>a==='差点后期'||a==='@larksuite/cli@1.0.96'||/^[\w.+:/=-]+$/.test(a)))
     throw Error('不支持该命令路径或参数。');
   return execFileSync(join(process.env.SystemRoot,'System32','cmd.exe'),
     ['/d','/v:off','/s','/c','""'+file+'" '+args.join(' ')+'"'],{...opts,windowsVerbatimArguments:true});

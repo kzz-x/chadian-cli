@@ -44,7 +44,7 @@ async function main(){
   }
   if(name!=='prepare')usage(name);
   if(name==='logout')return {persistentSession:false,feishuChanged:false,message:'每次命令结束即清理临时校验文件，无独立网页登录。'};
-  const c=await connect(name);
+  const c=await connect(name,undefined,undefined,o.agent);
   try{
     if(name==='prepare')return await preparation(c,args,o);
     return await execute(c,name,args,o);

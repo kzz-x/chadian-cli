@@ -7,6 +7,20 @@ description: 用户提到差点后期、差点后期资源库、差点资源库�
 
 本技能使用当前用户自己的飞书授权，直接请求正式站 HTTP 业务接口。安装不会开通访问权限。以服务端实时返回的权限为准。
 
+## 一次交办与首次安装
+
+收到用户明确交办后，分别检查飞书 CLI（lark-cli）和差点后期 CLI（旧名 chadian-cli），以及 Node.js ≥22.12。已有可用入口直接复用，不重复安装。缺失时仅在本人允许的范围内补缺项。用官方 @larksuite/cli 和 https://github.com/kzz-x/chadian-cli 最新正式发行包，读包内 README，运行 node tools/bootstrap.mjs --target codex 预检，确认目标和安装授权后加 --apply（AGY、OpenCode 改用 agy、opencode）。仅授权过期时只引导我本人重新授权，再用 doctor 和 verify 核对本人、角色和站点。不要替我登录、借号或启动后台。拒绝安装时可手动用网页，身份不符、无权限或无法验证时停止。
+
+从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级另用现有标准版更新器，个人增强版跳过。
+
+## 取用与协作 · 1.7.0
+
+- 做动效先用 `chadian recommend "画面、用途或需要替换的内容" --agent Codex`。从安装目录执行 `node scripts/chadian.mjs`，用实际代办工具名 Codex、AGY 或 OpenCode，代办的后续业务操作也带上 `--agent`，本人直接操作不加。Agent 名称为自报，不代表额外权限。不要把完整提示词、凭据或文件路径发给搜索接口。
+- 推荐结合本人收藏、同类用途成功复用和团队数据。看固定版本、实播预览、依赖与限制，先核对授权和可替换项。仅参考、未确认与混合案例不能整体套用，混合仅准用已标明部分。无合适项就自行设计。指定卡片或旧版严格按 ID 和 stamp 取用，缺件或无权停止，不替换。
+- 查公开单项时用 `chadian rank --metric favorites --period month --category 模板`。指标为 clicks、downloads、likes、favorites、people、uses，时间 week、month、all。支持 --channel、--purpose、--offset 和 --limit。飞书点击按同账号同卡首次打开算，核实下载只计成功回执。使用人数按账号，使用次数按账号、项目和卡片去重。
+- `chadian reactions` 查本人点赞，`chadian bookmarks` 查收藏。仅在用户明确要求时点赞或收藏，先提示团队可见总数、Kai 可查看实名。先预演 `chadian like 资产ID` 或 `chadian unlike 资产ID`，确认后加 --apply。仅本人可查数据中心，禁止代办查询。只推荐、预读和轮询不计点击、下载或复用。
+- 投稿沿原单校验。上传网盘、站内送审、审核通过和发布分开。断线先用原单号查状态和文件指纹，只补缺项，不重复提交、建卡或自审。
+
 ## 自然语言触发
 
 - 「差点后期、差点后期资源库、差点资源库、差点后期妙搭、妙搭差点后期、差点后期资产库、差点资产库、chadian-cli、chadiancli」是同一个入口，可直接用自然语言；例如「去差点资源库找玻璃模板」或「差点后期妙搭，看看我的投稿进度」。

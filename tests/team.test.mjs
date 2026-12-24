@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parse,execute} from '../scripts/actions.mjs';
+const calls=[];
+const c={brief:{admin:false},call:(...args)=>calls.push(args)};
+const run=async args=>execute(c,...await parse(args));
+test('task query, manual ranking, explicit agent and reaction scopes',async()=>{
+ await run(['recommend','磨砂透壳','排线','--agent','Codex','--category','模板']);
+ assert.equal(calls.at(-1)[2].query.q,'磨砂透壳 排线');
+ await run(['rank','--metric','favorites','--period','week','--channel','知危']);
+ assert.equal(calls.at(-1)[2].query.metric,'favorites');
+ const n=calls.length;
+ await run(['like','stable-key']);
+ assert.equal(calls.length,n);
+ await run(['like','stable-key','--apply']);assert.equal(calls.at(-1)[2].body.liked,true);
+ await run(['unlike','stable-key','--apply']);assert.equal(calls.at(-1)[2].body.liked,false);
+ await assert.rejects(run(['like','75','--apply']));
+ await assert.rejects(run(['insights','--agent','Codex']));
+ await assert.rejects(run(['rank','--agent','someone']));
+});
+import {plan} from '../tools/bootstrap.mjs';
+test('no double install, auth-only, first boot, one missing tool, protected and multiple installs',()=>{
+ const p=(targets,feishuStatus='ready')=>plan({target:'codex',targets,feishuStatus});
+ assert(p({},'missing').needsFeishu&&p({},'missing').needsChadian);
+ assert(!p({shared:'ready'}).needsChadian&&p({shared:'ready'}).verify);
+ assert(!p({codex:'ready'},'auth-required').needsFeishu&&p({codex:'ready'},'auth-required').needsAuth);
+ assert(p({codex:'ready'},'missing').needsFeishu&&!p({codex:'ready'},'missing').needsChadian);
+ assert(p({}).needsChadian&&!p({}).needsFeishu);
+ assert(p({shared:'protected'}).blocked&&p({shared:'ready',agy:'ready'}).blocked);
+});
