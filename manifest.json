@@ -1,7 +1,7 @@
 [
   {
     "name": "SKILL.md",
-    "sha256": "52e006e1d68eea2f92eb8f94e51b66c5198ceb3e29dbd1968726463569497b4a"
+    "sha256": "ecb0412503b91a04f9a0d41b4e7e238fe985ef370f3fc5c656985b3406d53e69"
   },
   {
     "name": "install.ps1",
@@ -21,11 +21,11 @@
   },
   {
     "name": "references/operations.md",
-    "sha256": "cab6a5f382df2b85bf183b2f63d5af198e1a2dd55ceb0f69a9ff94892dce4eef"
+    "sha256": "fb3b81a2003f80a609bc93d37970313a4103305b8136db56444e3fca34d2a0ab"
   },
   {
     "name": "references/publishing.md",
-    "sha256": "95f7cb401f19c503b25572a9e204e065bd80aba738456c86cfe4fd5ec6cacedc"
+    "sha256": "4265536550cbfc2df1d8dc97fa053cfef78d81d528f8966859988b26ed99dbb4"
   },
   {
     "name": "agents/openai.yaml",
@@ -73,11 +73,11 @@
   },
   {
     "name": "scripts/package.json",
-    "sha256": "7dd016b5f9d43456f1c04855eda8fc873c62e45d63aa04dbb9164985bc4dc71e"
+    "sha256": "ba226d86d66e65b438a150c0a9963bdd067f851fd7bb3ea53293ca261593390b"
   },
   {
     "name": "scripts/package-lock.json",
-    "sha256": "5fcff13a7690e21c70c9b1b5df12f19ee631bdd99172ddcc7397edd245ef57d1"
+    "sha256": "7bce6493b1beb0c80eee5e5697cf6bbaca6eca526d3677763b3e6885690f408d"
   },
   {
     "name": "scripts/lib/manifest.mjs",
@@ -113,6 +113,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "734c531a8711eb1ed618560ed8b9c8bab3ef4af9d117a190526f478cabf2e86d"
+    "sha256": "225b9ddce337cb7c7bdbaf5e501d3375acfc2cf75d16e25fe53a0cbb69df2b1c"
   }
 ]

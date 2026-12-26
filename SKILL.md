@@ -5,15 +5,23 @@ description: 用户提到差点后期、差点后期资源库、差点资源库�
 
 # 差点后期
 
+## 调用前
+
+每次实际调用含专项直读只查一次。禁联网、仅讨论时不查，只查或禁升级时不写入。在安装目录比较 scripts/package.json 的 version 与 gh release view -R kzz-x/chadian-cli --json tagName --jq .tagName 返回的正式版。无 gh 时只取 https://api.github.com/repos/kzz-x/chadian-cli/releases/latest 的 tag_name。相同直接用，不降级。有新版才读下一节，失败先说明。
+
+## 仅有新版时
+
+有新版才在 https://github.com/kzz-x/chadian-cli 的干净 main 副本运行 git pull --ff-only（没有则克隆），再运行 node tools/update.mjs --apply --target shared，按实际入口换成 codex、agy 或 opencode。自动备份并仅更新标准版，保护审核机、定制、链接、手改和来源不明的安装。更新成功立即从原安装路径重读新版命中段，继续本次任务。失败说明缺口，保留原件，不强制覆盖。
+
 本技能使用当前用户自己的飞书授权，直接请求正式站 HTTP 业务接口。安装不会开通访问权限。以服务端实时返回的权限为准。
 
 ## 一次交办与首次安装
 
 收到用户明确交办后，分别检查飞书 CLI（lark-cli）和差点后期 CLI（旧名 chadian-cli），以及 Node.js ≥22.12。已有可用入口直接复用，不重复安装。缺失时仅在本人允许的范围内补缺项。用官方 @larksuite/cli 和 https://github.com/kzz-x/chadian-cli 最新正式发行包，读包内 README，运行 node tools/bootstrap.mjs --target codex 预检，确认目标和安装授权后加 --apply（AGY、OpenCode 改用 agy、opencode）。仅授权过期时只引导我本人重新授权，再用 doctor 和 verify 核对本人、角色和站点。不要替我登录、借号或启动后台。拒绝安装时可手动用网页，身份不符、无权限或无法验证时停止。
 
-从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级另用现有标准版更新器，个人增强版跳过。
+从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级按「调用前」处理。
 
-## 取用与协作 · 1.7.0
+## 取用与协作 · 1.7.1
 
 - 做动效先用 `chadian recommend "画面、用途或需要替换的内容" --agent Codex`。从安装目录执行 `node scripts/chadian.mjs`，用实际代办工具名 Codex、AGY 或 OpenCode，代办的后续业务操作也带上 `--agent`，本人直接操作不加。Agent 名称为自报，不代表额外权限。不要把完整提示词、凭据或文件路径发给搜索接口。
 - 推荐结合本人收藏、同类用途成功复用和团队数据。看固定版本、实播预览、依赖与限制，先核对授权和可替换项。仅参考、未确认与混合案例不能整体套用，混合仅准用已标明部分。无合适项就自行设计。指定卡片或旧版严格按 ID 和 stamp 取用，缺件或无权停止，不替换。
@@ -30,8 +38,6 @@ description: 用户提到差点后期、差点后期资源库、差点资源库�
 ## 标准版安装后的默认行为
 
 标准版安装后，Agent 默认备份并升级标准版、自动记录成功产出。两项独立，用户明确关闭或复制的提示词要求仅检查、不升级、不回传时，分别遵守，禁止用默认值覆盖。只在受托使用 CLI 时执行，不启动常驻任务。
-
-每次交办首次使用已安装的标准版前，在官方 https://github.com/kzz-x/chadian-cli 的干净 main 工作副本执行 git pull --ff-only（没有副本先克隆），运行 node tools/update.mjs --apply。仅检查时去掉 --apply。多个安装时先核对当前入口再指定 --target shared、codex、agy 或 opencode。个人增强版、审核机、定制或链接目录一律跳过。网络或校验失败保留原版，禁止强制覆盖。升级成功后重新读取安装目录的说明，再执行原任务。每项任务只检查一次。
 
 ## 用户要求安装或升级时
 

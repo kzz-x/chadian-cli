@@ -1,5 +1,7 @@
 # 差点后期 CLI Skill
 
+安装后每次实际调用由 Agent 按 SKILL.md 先查本仓库正式版本。专项直读也检查，同一次只查一次，升级成功立即读新版。无需额外配置、常驻程序或定时任务。已带发行检查的旧标准版可在下次获准调用时升级。更早的离线副本须先升级一次。
+
 用自己的飞书账号在 AGY、Codex 或 OpenCode 里搜索资产、看预览、按版本取件和投稿。审核、上架和维护卡片沿用原站权限。
 
 支持 **Apple 芯片 Mac、Intel Mac、Windows ARM64 和 Windows x64**。四种平台共用一个安装包。仓库公开，内部站点地址、业务数据和任何人的授权都不随包分发。
@@ -8,9 +10,9 @@
 
 收到用户明确交办后，分别检查飞书 CLI（lark-cli）和差点后期 CLI（旧名 chadian-cli），以及 Node.js ≥22.12。已有可用入口直接复用，不重复安装。缺失时仅在本人允许的范围内补缺项。用官方 @larksuite/cli 和 https://github.com/kzz-x/chadian-cli 最新正式发行包，读包内 README，运行 node tools/bootstrap.mjs --target codex 预检，确认目标和安装授权后加 --apply（AGY、OpenCode 改用 agy、opencode）。仅授权过期时只引导我本人重新授权，再用 doctor 和 verify 核对本人、角色和站点。不要替我登录、借号或启动后台。拒绝安装时可手动用网页，身份不符、无权限或无法验证时停止。
 
-从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级另用现有标准版更新器，个人增强版跳过。
+从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级按 SKILL.md「调用前」处理。
 
-## 取用与协作 · 1.7.0
+## 取用与协作 · 1.7.1
 
 - 做动效先用 `chadian recommend "画面、用途或需要替换的内容" --agent Codex`。从安装目录执行 `node scripts/chadian.mjs`，用实际代办工具名 Codex、AGY 或 OpenCode，代办的后续业务操作也带上 `--agent`，本人直接操作不加。Agent 名称为自报，不代表额外权限。不要把完整提示词、凭据或文件路径发给搜索接口。
 - 推荐结合本人收藏、同类用途成功复用和团队数据。看固定版本、实播预览、依赖与限制，先核对授权和可替换项。仅参考、未确认与混合案例不能整体套用，混合仅准用已标明部分。无合适项就自行设计。指定卡片或旧版严格按 ID 和 stamp 取用，缺件或无权停止，不替换。
@@ -31,12 +33,12 @@
 准备好 Node.js 22.12 或更高版本，以及已用本人账号授权的 [飞书 CLI](https://www.npmjs.com/package/@larksuite/cli)。先用 `node --version` 和 `lark-cli --version` 核对。在 macOS 终端和 Windows PowerShell 中使用同一组命令。
 
 ```sh
-git clone --depth 1 --branch v1.7.0 https://github.com/kzz-x/chadian-cli.git
+git clone --depth 1 --branch v1.7.1 https://github.com/kzz-x/chadian-cli.git
 cd chadian-cli
 node install.mjs --target agy --verify
 ```
 
-没有 Git 时可[下载 ZIP](https://github.com/kzz-x/chadian-cli/releases/download/v1.7.0/chadian-cli-v1.7.0.zip)，完整解压，在包含 `install.mjs` 的目录执行最后一行。安装到其他 Agent 时，将 `agy` 替换为下表中的参数。只需装一处。
+没有 Git 时可[下载 ZIP](https://github.com/kzz-x/chadian-cli/releases/download/v1.7.1/chadian-cli-v1.7.1.zip)，完整解压，在包含 `install.mjs` 的目录执行最后一行。安装到其他 Agent 时，将 `agy` 替换为下表中的参数。只需装一处。
 
 | 使用环境 | 参数 | 默认位置 |
 | --- | --- | --- |
