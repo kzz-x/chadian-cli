@@ -9,6 +9,7 @@ const valid=v=>typeof v==='string'&&/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-
 const cmp=(x,y)=>{const a=x.split('.'),b=y.split('.');return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]};
 function ensure(cond,code){if(!cond)throw Object.assign(Error(code),{reason:code})}
 function protectedPath(file,folder=false){
+  ensure(p.isAbsolute(file),'absolute-path');
   ensure(!file.startsWith("\\\\"),"network-path");
   const chain=[];for(let dir=file;p.dirname(dir)!==dir;dir=p.dirname(dir))chain.push(dir);
   for(const dir of chain.reverse()){if(process.platform==="darwin"&&["/var","/tmp"].includes(dir)&&fs.realpathSync(dir)==="/private"+dir)continue;const a=fs.lstatSync(dir,{throwIfNoEntry:false});if(dir===file&&a&&!folder)ensure(a.nlink===1,'hard-link');if(a)ensure(!a.isSymbolicLink()&&((dir===file&&!folder)?a.isFile():a.isDirectory()),'path-conflict')}
@@ -92,6 +93,7 @@ function copyPackage(ready,rel){
 function move(from,to){
  for(let i=0;;i++){
   ensure(!exists(to),'destination-changed');
+  protectedPath(p.dirname(from),true);protectedPath(p.dirname(to),true);
   try{return fs.renameSync(from,to)}catch(e){
    if(process.platform!=='win32'||!['EPERM','EBUSY','EACCES'].includes(e.code)||i>=5)throw e;
    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,60*(i+1));

@@ -44,3 +44,9 @@ test('failed health check rolls back before releasing the guard',t=>{
  assert.throws(()=>gate.exchange({dest:loc,ready,backup,prior,target:prior,guard:{lease(){},release(){released=true}},verify(){throw Error('simulate failure')}}),/simulate failure/);
  assert.ok(released&&fs.existsSync(ready)&&!fs.existsSync(backup)&&gate.inspectPackage(loc).raw.equals(prior.raw));
 });
+
+test("refuse to replace an already occupied path",t=>{
+ const {loc,home}=fixture(t);
+ assert.throws(()=>gate.move(loc,home),/destination-changed/);
+ assert.equal(gate.inspectPackage(loc).pkg.version,ver);
+});

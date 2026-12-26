@@ -2,7 +2,7 @@
 import gate from '../check.cjs';
 import {execFileSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
-import {existsSync,lstatSync,readFileSync,readdirSync,mkdirSync,renameSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {existsSync,lstatSync,readFileSync,readdirSync,mkdirSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {join,dirname,resolve,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
@@ -79,19 +79,19 @@ export function update({dest,latest,apply,read,check=smoke}){
      writeFileSync(p,data,{flag:'wx'});
    }
    writeFileSync(join(tmp,'manifest.json'),manifest,{flag:'wx'});
-   clean(tmp,manifest);
+   clean(tmp,manifest);gate.inspectPackage(tmp);
    const candidate=JSON.parse(readFileSync(join(tmp,'scripts/package.json')));
    ensure(candidate.version===latest&&candidate.name===pkg.name&&!candidate.channel);
    check(tmp);
-   clean(dest,old);
-   renameSync(dest,backup);
+   clean(dest,old);gate.inspectPackage(dest);
+   gate.move(dest,backup);
    let replaced=false;
    try{
-     ensure(!existsSync(dest));renameSync(tmp,dest);replaced=true;
-     clean(dest,manifest);check(dest);
+     ensure(!existsSync(dest));gate.move(tmp,dest);replaced=true;
+     clean(dest,manifest);gate.inspectPackage(dest);check(dest);
    }catch(err){
-     if(replaced){renameSync(dest,tmp);keep=true}
-     if(!existsSync(dest))renameSync(backup,dest);
+     if(replaced){gate.move(dest,tmp);keep=true}
+     if(!existsSync(dest))gate.move(backup,dest);
      throw err;
    }
    return {status:'updated',current,latest,backup};

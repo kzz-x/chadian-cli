@@ -9,7 +9,7 @@ function fixture(t){
  const dir=mkdtempSync(join(tmpdir(),'chadian-update-test-'));
  t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const dest=join(dir,'skills','chadian-cli');
- const files=v=>({'scripts/package.json':JSON.stringify({name:'chadian-cli',version:v}),'install.mjs':'// test','scripts/chadian.mjs':'// test'});
+ const files=v=>({'SKILL.md':'test','scripts/package-lock.json':JSON.stringify({version:v,packages:{'':{version:v}}}),'scripts/package.json':JSON.stringify({name:'chadian-cli',version:v}),'install.mjs':'// test','scripts/chadian.mjs':'// test'});
  const read=(v,name)=>name==='manifest.json'?JSON.stringify(Object.entries(files(v)).map(([name,data])=>({name,sha256:createHash('sha256').update(data).digest('hex')}))):files(v)[name];
  for(const name of [...Object.keys(files('1.0.0')),'manifest.json']){
    mkdirSync(dirname(join(dest,name)),{recursive:true});writeFileSync(join(dest,name),read('1.0.0',name));
