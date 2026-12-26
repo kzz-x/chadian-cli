@@ -213,6 +213,22 @@ function verifiedRelease(current,next,prior){
   return ref;
  }catch(e){ref.close();throw e}
 }
+// Remember the exact directory created for this attempt. Never glob backups or follow links.
+function stagedRelease(backups,apply){
+ const dir=fs.mkdtempSync(p.join(backups,'candidate-'));
+ const original=fs.lstatSync(dir,{bigint:true});
+ let installed=false;
+ try{
+  const result=apply(dir);installed=true;return result;
+ }finally{
+  if(!installed&&exists(dir)){
+   protectedPath(backups,true);
+   const now=fs.lstatSync(dir,{bigint:true});
+   ensure(p.dirname(dir)===backups&&/^candidate-[a-zA-Z0-9_-]+$/.test(p.basename(dir))&&now.isDirectory()&&!now.isSymbolicLink()&&now.dev===original.dev&&now.ino===original.ino,'candidate-changed');
+   fs.rmSync(dir,{recursive:true,force:false,maxRetries:3});
+  }
+ }
+}
 function checkCall(dir,mode,fetchVersion=releaseVersion){
  const {dest,alias,local}=layout(dir),version=local.pkg.version;
  const installed=Object.keys(roots).find(k=>{try{return destination(k)===dest}catch{return false}});
@@ -228,16 +244,18 @@ function checkCall(dir,mode,fetchVersion=releaseVersion){
  try{
   const backups=p.join(p.dirname(p.dirname(dest)),'.chadian-cli-backups');protectedPath(backups,true);
   fs.mkdirSync(backups,{recursive:true,mode:0o700});
-  const ready=fs.mkdtempSync(p.join(backups,'candidate-')),backup=p.join(backups,'chadian-cli-'+version+'-'+randomUUID());
-  copyPackage(ready,ref);const target=inspectPackage(ready);
-  ensure(target.pkg.version===latest,'wrong-version');
+  return stagedRelease(backups,ready=>{
+    const backup=p.join(backups,'chadian-cli-'+version+'-'+randomUUID());
+    copyPackage(ready,ref);const target=inspectPackage(ready);
+    ensure(target.pkg.version===latest,'wrong-version');
 
-  const verify=where=>{
-   command(process.execPath,[p.join(where,'scripts/chadian.mjs'),'help','verify']);
-   ensure(inspectPackage(where).raw.equals(target.raw),'post-install');
-  };
-  verify(ready);applyInstalled({dest,ready,backup,prior:local,target,check:verify});
-  return 'updated '+latest;
+    const verify=where=>{
+     command(process.execPath,[p.join(where,'scripts/chadian.mjs'),'help','verify']);
+     ensure(inspectPackage(where).raw.equals(target.raw),'post-install');
+    };
+    verify(ready);applyInstalled({dest,ready,backup,prior:local,target,check:verify});
+    return 'updated '+latest;
+  });
  }finally{ref.close()}
 }
 function inside(dir,f){const rel=p.relative(dir,p.resolve(f));return !rel||(!p.isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('..'+p.sep))}

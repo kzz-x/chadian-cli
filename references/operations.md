@@ -153,7 +153,7 @@ prepare watch --apply
 
 从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级按本版 SKILL.md「调用前」处理，不跨渠道。
 
-## 取用与协作 · 1.7.3
+## 取用与协作 · 1.7.4
 
 > 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
