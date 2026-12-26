@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const files=[
   "SKILL.md",
+  "check.cjs",
   "install.ps1",
   "install.mjs",
   "scripts/platform.mjs",

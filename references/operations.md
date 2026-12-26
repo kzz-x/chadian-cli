@@ -1,12 +1,12 @@
 # 安装与操作
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 按[仓库首页](../README.md)安装。使用的是公司飞书 CLI 的本人身份。安装包不含站点地址、人员列表或授权信息，安装不会加入团队或分配角色。
 
 ## 第一次使用
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 在 AGY、共享技能目录、Codex 或 OpenCode 中调用安装器输出的绝对路径。以下命令从已安装技能根目录运行，macOS 与 Windows 通用。
 
@@ -20,7 +20,7 @@ node scripts/chadian.mjs whoami
 
 ## 访问失败时
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 | 提示 | 处理 |
 | --- | --- |
@@ -44,7 +44,7 @@ node scripts/chadian.mjs whoami
 
 ## 检索和下载
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 ```text
 search 芯片 --limit 10
@@ -63,7 +63,7 @@ download <ID> --stamp <stamp> --out ./project.blend --apply
 
 ## 投稿与审核
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 ```text
 upload ./shot.blend --origin 原创 --channel "<投稿人所选频道>"
@@ -84,7 +84,7 @@ reject <原单号> --kind draft --revision <数字> --note "缺少同版贴图" 
 
 ## 属性、收藏和其他管理
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 ```text
 properties <ID>
@@ -113,7 +113,7 @@ bookmark <ID> --data "@收藏.json"
 
 ## 工作站和第二层 AI
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 后台需已批准的审核工作站、审核人本人和应用可用的独立飞书待审目录。先独立核实共享链接、继承权限、协作者和应用实际访问范围。`storageReady` 仅表示服务端已配置。权限未核实或不符时停止，不新建目录、不改权限、不登记设备。普通站内功能不要求后台设备。当前自动制备仅支持不超过 256 MiB 的自包含 HTML 或单文件 Blender，其他格式单独报告并保留原单。准备需要本机 Chrome、Blender、FFmpeg 和 FFprobe，非默认路径可以指定 CHADIAN_BLENDER、CHADIAN_CHROME。HTML 只在本地受限环境渲染，Blender 禁用自动脚本并使用副本。
 
@@ -147,15 +147,15 @@ prepare watch --apply
 
 ## 一次交办与首次安装
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 收到用户明确交办后，分别检查飞书 CLI（lark-cli）和差点后期 CLI（旧名 chadian-cli），以及 Node.js ≥22.12。已有可用入口直接复用，不重复安装。缺失时仅在本人允许的范围内补缺项。用官方 @larksuite/cli 和 https://github.com/kzz-x/chadian-cli 最新正式发行包，读包内 README，运行 node tools/bootstrap.mjs --target codex 预检，确认目标和安装授权后加 --apply（AGY、OpenCode 改用 agy、opencode）。仅授权过期时只引导我本人重新授权，再用 doctor 和 verify 核对本人、角色和站点。不要替我登录、借号或启动后台。拒绝安装时可手动用网页，身份不符、无权限或无法验证时停止。
 
-从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级另用现有标准版更新器，个人增强版跳过。
+从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级按本版 SKILL.md「调用前」处理，不跨渠道。
 
-## 取用与协作 · 1.7.1
+## 取用与协作 · 1.7.2
 
-> 直接调用先读 ../SKILL.md「调用前」，同次已查跳过，更新后重读本节。
+> 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 
 - 做动效先用 `chadian recommend "画面、用途或需要替换的内容" --agent Codex`。从安装目录执行 `node scripts/chadian.mjs`，用实际代办工具名 Codex、AGY 或 OpenCode，代办的后续业务操作也带上 `--agent`，本人直接操作不加。Agent 名称为自报，不代表额外权限。不要把完整提示词、凭据或文件路径发给搜索接口。
 - 推荐结合本人收藏、同类用途成功复用和团队数据。看固定版本、实播预览、依赖与限制，先核对授权和可替换项。仅参考、未确认与混合案例不能整体套用，混合仅准用已标明部分。无合适项就自行设计。指定卡片或旧版严格按 ID 和 stamp 取用，缺件或无权停止，不替换。

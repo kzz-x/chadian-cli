@@ -1,7 +1,11 @@
 [
   {
     "name": "SKILL.md",
-    "sha256": "ecb0412503b91a04f9a0d41b4e7e238fe985ef370f3fc5c656985b3406d53e69"
+    "sha256": "b4678748d6c9c57f14a083e06808759f9cd2c51e08c86121f9e4c388350bb7a0"
+  },
+  {
+    "name": "check.cjs",
+    "sha256": "a374969664b3610ea390daeb6fcd13bc0494a84570670b1e58e6eac175e55155"
   },
   {
     "name": "install.ps1",
@@ -9,7 +13,7 @@
   },
   {
     "name": "install.mjs",
-    "sha256": "f15f477810ad19c994d22340f80121722126672c1bf8f7de9dbf09b2f85b7783"
+    "sha256": "48c62e745e3ef669f81e97bd6df3462a16c13d1535fefee8920879af21920c0c"
   },
   {
     "name": "scripts/platform.mjs",
@@ -21,11 +25,11 @@
   },
   {
     "name": "references/operations.md",
-    "sha256": "fb3b81a2003f80a609bc93d37970313a4103305b8136db56444e3fca34d2a0ab"
+    "sha256": "9e8f2117ef96b1d506a1011b19e6a8046e3c77fd21e8d510ae2066611d43e1e5"
   },
   {
     "name": "references/publishing.md",
-    "sha256": "4265536550cbfc2df1d8dc97fa053cfef78d81d528f8966859988b26ed99dbb4"
+    "sha256": "aa11a19e0225b4205ecf6624531e858acc2fd2f1970a58e25230a65cac21092c"
   },
   {
     "name": "agents/openai.yaml",
@@ -73,11 +77,11 @@
   },
   {
     "name": "scripts/package.json",
-    "sha256": "ba226d86d66e65b438a150c0a9963bdd067f851fd7bb3ea53293ca261593390b"
+    "sha256": "da89069f275cab04bd7387042ca0d9bb25f6a1a49eeacb9d7ffe396d26640b44"
   },
   {
     "name": "scripts/package-lock.json",
-    "sha256": "7bce6493b1beb0c80eee5e5697cf6bbaca6eca526d3677763b3e6885690f408d"
+    "sha256": "e7c3a7f633a492a795f6663ec6ae64097c8cb4e8ac0376f165d74fe5541da663"
   },
   {
     "name": "scripts/lib/manifest.mjs",
@@ -113,6 +117,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "225b9ddce337cb7c7bdbaf5e501d3375acfc2cf75d16e25fe53a0cbb69df2b1c"
+    "sha256": "7157d4abc03d61797dc74b3aee208c6868d15365fc91a3fb0aa615d0eac6eb2a"
   }
 ]

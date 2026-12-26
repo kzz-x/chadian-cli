@@ -7,11 +7,11 @@ description: 用户提到差点后期、差点后期资源库、差点资源库�
 
 ## 调用前
 
-每次实际调用含专项直读只查一次。禁联网、仅讨论时不查，只查或禁升级时不写入。在安装目录比较 scripts/package.json 的 version 与 gh release view -R kzz-x/chadian-cli --json tagName --jq .tagName 返回的正式版。无 gh 时只取 https://api.github.com/repos/kzz-x/chadian-cli/releases/latest 的 tag_name。相同直接用，不降级。有新版才读下一节，失败先说明。
+每次实际使用（含专项直读）从安装目录外运行 node "<本 Skill 目录>/check.cjs"。同次只查一次。current、ahead 用已核本地版，updated 立即重读本次新版命中段。只核版或禁升级加 --check，available 时说明并按已核本地版继续允许的任务。禁止联网时仅用 --local 核本机，不承诺最新。仅讨论、引用或否定不调用。
 
-## 仅有新版时
+## 检查受阻时
 
-有新版才在 https://github.com/kzz-x/chadian-cli 的干净 main 副本运行 git pull --ff-only（没有则克隆），再运行 node tools/update.mjs --apply --target shared，按实际入口换成 codex、agy 或 opencode。自动备份并仅更新标准版，保护审核机、定制、链接、手改和来源不明的安装。更新成功立即从原安装路径重读新版命中段，继续本次任务。失败说明缺口，保留原件，不强制覆盖。
+只跟随本仓库正式版。手改、渠道错误或校验失败保留原件，不强制覆盖。网络故障说明缺口，获准用旧版时仅用 --local 核对。
 
 本技能使用当前用户自己的飞书授权，直接请求正式站 HTTP 业务接口。安装不会开通访问权限。以服务端实时返回的权限为准。
 
@@ -21,7 +21,7 @@ description: 用户提到差点后期、差点后期资源库、差点资源库�
 
 从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级按「调用前」处理。
 
-## 取用与协作 · 1.7.1
+## 取用与协作 · 1.7.2
 
 - 做动效先用 `chadian recommend "画面、用途或需要替换的内容" --agent Codex`。从安装目录执行 `node scripts/chadian.mjs`，用实际代办工具名 Codex、AGY 或 OpenCode，代办的后续业务操作也带上 `--agent`，本人直接操作不加。Agent 名称为自报，不代表额外权限。不要把完整提示词、凭据或文件路径发给搜索接口。
 - 推荐结合本人收藏、同类用途成功复用和团队数据。看固定版本、实播预览、依赖与限制，先核对授权和可替换项。仅参考、未确认与混合案例不能整体套用，混合仅准用已标明部分。无合适项就自行设计。指定卡片或旧版严格按 ID 和 stamp 取用，缺件或无权停止，不替换。

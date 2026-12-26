@@ -12,7 +12,7 @@
 
 从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级按 SKILL.md「调用前」处理。
 
-## 取用与协作 · 1.7.1
+## 取用与协作 · 1.7.2
 
 - 做动效先用 `chadian recommend "画面、用途或需要替换的内容" --agent Codex`。从安装目录执行 `node scripts/chadian.mjs`，用实际代办工具名 Codex、AGY 或 OpenCode，代办的后续业务操作也带上 `--agent`，本人直接操作不加。Agent 名称为自报，不代表额外权限。不要把完整提示词、凭据或文件路径发给搜索接口。
 - 推荐结合本人收藏、同类用途成功复用和团队数据。看固定版本、实播预览、依赖与限制，先核对授权和可替换项。仅参考、未确认与混合案例不能整体套用，混合仅准用已标明部分。无合适项就自行设计。指定卡片或旧版严格按 ID 和 stamp 取用，缺件或无权停止，不替换。
@@ -33,12 +33,12 @@
 准备好 Node.js 22.12 或更高版本，以及已用本人账号授权的 [飞书 CLI](https://www.npmjs.com/package/@larksuite/cli)。先用 `node --version` 和 `lark-cli --version` 核对。在 macOS 终端和 Windows PowerShell 中使用同一组命令。
 
 ```sh
-git clone --depth 1 --branch v1.7.1 https://github.com/kzz-x/chadian-cli.git
+git clone --depth 1 --branch v1.7.2 https://github.com/kzz-x/chadian-cli.git
 cd chadian-cli
 node install.mjs --target agy --verify
 ```
 
-没有 Git 时可[下载 ZIP](https://github.com/kzz-x/chadian-cli/releases/download/v1.7.1/chadian-cli-v1.7.1.zip)，完整解压，在包含 `install.mjs` 的目录执行最后一行。安装到其他 Agent 时，将 `agy` 替换为下表中的参数。只需装一处。
+没有 Git 时可[下载 ZIP](https://github.com/kzz-x/chadian-cli/releases/download/v1.7.2/chadian-cli-v1.7.2.zip)，完整解压，在包含 `install.mjs` 的目录执行最后一行。安装到其他 Agent 时，将 `agy` 替换为下表中的参数。只需装一处。
 
 | 使用环境 | 参数 | 默认位置 |
 | --- | --- | --- |
@@ -69,3 +69,7 @@ node install.mjs --target agy --verify
 - 业务写入先预演。给 Agent 的明确授权只覆盖指定动作和对象。下载限制、审批和原投稿人署名继续遵循原站规则。
 
 详见[操作手册](references/operations.md)和 [Agent 使用说明](SKILL.md)。可在仓库根目录运行 `node --test` 运行离线测试。工作站测试会在系统凭据保护区读写并清理独立的虚构样本。
+
+## 更新与旧版迁移
+
+当前版只需使用完整安装包。由 Agent 在执行命中任务时按入口检查，不需注册、定时任务或全局配置。直接阅读文本、绕过入口运行底层业务命令不会自动核版。无 Git 信息的安装也可从原渠道更新。公开版优先用 GitHub CLI 和 Git。无 Git 需有 curl。用标签克隆的旧副本不在游离提交上拉取，直接用已装新版入口或下载官方最新正式 ZIP，解到新目录。从新发行目录执行 node install.mjs --target shared --upgrade，目标按原入口换为 codex、agy 或 opencode。禁升级只核查，不切换。早期没有检查能力的副本先通过原渠道迁入一次。保留额外文件和手改，目录外备份不自动清理。

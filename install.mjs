@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,renameSync,rmSync} from 'node:fs';
+import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,rmSync} from 'node:fs';
 import {dirname,join,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash,randomUUID} from 'node:crypto';
@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {parseArgs} from 'node:util';
 import {supported,targetPath,findTool,runTool,userPath} from './scripts/platform.mjs';
 
+import gate from './check.cjs';
 const root=dirname(fileURLToPath(import.meta.url));
 const hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 const manifest='manifest.json';
@@ -31,6 +32,8 @@ function validate(dir){
   }
   if(!required.every(f=>files.has(f))||JSON.parse(readFileSync(join(dir,'scripts','package.json'),'utf8')).name!=='chadian-cli')
     throw Error('请解压完整的差点后期安装包。');
+  const pkg=JSON.parse(readFileSync(join(dir,'scripts/package.json'),'utf8'));
+  if(!(!Object.hasOwn(pkg,'channel')&&!exists(join(dir,'scripts/review-limits.ps1'))&&!exists(join(dir,'scripts/lib/work-guard.mjs'))))throw Error('安装渠道不符，已保留原件。');
   return files;
 }
 function check(dir,withRenderer){
@@ -46,18 +49,30 @@ function check(dir,withRenderer){
   execFileSync(process.execPath,[entry,'help','verify'],opts);
 }
 function install(target,upgrade,renderer){
-  const dest=target==='here'?root:targetPath(target);
+  let dest=target==='here'?root:targetPath(target);
+  let prior,alias;
+  if(target!=='here')gate.protectedPath(dest,true);
   const files=validate(root);
+  if(!files.has('check.cjs'))throw Error('缺少发行检查入口。');
   if(!files.has('install.mjs')||!files.has('scripts/platform.mjs'))throw Error('请下载完整发行包。');
   let backup;
   if(exists(dest)){
+    if(realpathSync(dest)!==realpathSync(root)){
+      const current=gate.layout(dest);dest=current.dest;prior=current.local;alias=current.alias;
+    }
     validate(dest);
     if(realpathSync(dest)===realpathSync(root)||hash(join(dest,manifest))===hash(join(root,manifest))){
+      if(renderer&&!existsSync(join(dest,'scripts/node_modules'))&&target!=='here')gate.reviewGuard(dest).probe();
       check(dest,renderer);
       return {dest,status:'ready'};
     }
     if(!upgrade)throw Error('检测到其他版本，原样保留。确认更新后使用 --upgrade，旧版会单独备份。');
+    if(!prior||gate.inside(dest,process.cwd())||(alias&&gate.inside(alias,process.cwd())))throw Error('请从安装目录外操作。');
+    const incoming=JSON.parse(readFileSync(join(root,'scripts/package.json'),'utf8'));
+    if(gate.cmp(incoming.version,prior.pkg.version)<0)throw Error('不自动降级。');
+    gate.reviewGuard(dest).probe();
     const backups=join(dirname(dirname(dest)),'.chadian-cli-backups');
+    gate.protectedPath(backups,true);
     mkdirSync(backups,{recursive:true,mode:0o700});
     if(!lstatSync(backups).isDirectory())throw Error('备份目录异常。');
     backup=join(backups,basename(dest)+'-'+randomUUID());
@@ -73,19 +88,18 @@ function install(target,upgrade,renderer){
       copyFileSync(join(root,name),file);
     }
     validate(temp);
-    check(temp,renderer);
+    check(temp,renderer||Boolean(backup&&existsSync(join(dest,'scripts/node_modules/playwright-core'))));
     if(backup){
-      validate(dest);
-      renameSync(dest,backup);
-      console.log('旧版备份 '+backup);
-    }
-    try{
-      if(exists(dest))throw Error('安装位置已变化。');
-      renameSync(temp,dest);
+      const incoming=gate.inspectPackage(temp);
+      if(!incoming.raw.equals(readFileSync(join(root,manifest))))throw Error('发行包有变化。');
+      const now=gate.layout(dest);
+      if(now.alias!==alias||!now.local.raw.equals(prior.raw))throw Error('安装目标有变化。');
+      gate.applyInstalled({dest,ready:temp,prior,target:incoming,backup,check:where=>{validate(where);check(where,false)}});
       moved=true;
-    }catch(err){
-      if(backup&&!exists(dest))renameSync(backup,dest);
-      throw err;
+      console.log('旧版备份 '+backup);
+    }else{
+      if(exists(dest))throw Error('安装位置已变化。');
+      gate.move(temp,dest);moved=true;
     }
   }finally{
     if(!moved&&dirname(temp)===parent&&basename(temp).startsWith('.chadian-new-'))rmSync(temp,{recursive:true,force:true});

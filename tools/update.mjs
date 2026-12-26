@@ -1,4 +1,5 @@
 // Run with Node from a fresh official checkout. No new installs or background services.
+import gate from '../check.cjs';
 import {execFileSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {existsSync,lstatSync,readFileSync,readdirSync,mkdirSync,renameSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -8,8 +9,10 @@ import {parseArgs} from 'node:util';
 import {targetPath} from '../scripts/platform.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const repository='kzz-x/chadian-cli';
-const options={windowsHide:true,timeout:25000,stdio:['ignore','pipe','pipe']};
-const git=(...args)=>execFileSync('git',['-C',root,...args],options);
+const env={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'never',GIT_ALLOW_PROTOCOL:'https',GH_PROMPT_DISABLED:'1',GH_HOST:'github.com'};
+for(const k of Object.keys(env))if(/^GIT_(DIR|COMMON_DIR|WORK_TREE|EXEC_PATH|OBJECT_DIRECTORY|ALTERNATE_OBJECT_DIRECTORIES|CONFIG.*|ASKPASS|TRACE.*|INDEX_FILE)$/i.test(k)||['NODE_OPTIONS','NODE_PATH'].includes(k))delete env[k];
+const options={env,windowsHide:true,timeout:25000,stdio:['ignore','pipe','pipe']};
+const git=(...args)=>execFileSync('git',['-c','http.followRedirects=false','-c','credential.interactive=false','-c','core.hooksPath='+join(root,'.no-hooks'),'-C',root,...args],options);
 const sha=v=>createHash('sha256').update(v).digest('hex');
 const version=s=>typeof s==='string'&&/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(s);
 function ensure(ok,msg='文件不符合官方版本，已保留安装。'){if(!ok)throw Error(msg)}
@@ -40,6 +43,7 @@ function clean(dir,expected){
  function visit(d){
    for(const item of readdirSync(d,{withFileTypes:true})){
      const p=join(d,item.name);
+     if(item.isFile()&&['.DS_Store','Thumbs.db'].includes(item.name)&&lstatSync(p).nlink===1)continue;
      ensure(paths.has(p)&&!item.isSymbolicLink(),'存在本地扩展、依赖或改动，保留原安装。');
      if(item.isDirectory())visit(p);
    }
@@ -95,18 +99,7 @@ export function update({dest,latest,apply,read,check=smoke}){
    if(!keep&&existsSync(tmp)&&dirname(tmp)===parent&&relative(parent,tmp).startsWith('.chadian-update-'))rmSync(tmp,{recursive:true,force:true});
  }
 }
-async function release(){
- let tag;
- try{
-   tag=execFileSync('gh',['release','view','-R',repository,'--json','tagName','--jq','.tagName'],options).toString().trim();
- }catch{
-   const res=await fetch('https://api.github.com/repos/'+repository+'/releases/latest',{redirect:'error',signal:AbortSignal.timeout(12000)});
-   ensure(res.ok,'暂时无法查询正式版。');
-   tag=(await res.json()).tag_name;
- }
- ensure(tag?.startsWith('v')&&version(tag.slice(1)),'无法核实正式标签。');
- return tag.slice(1);
-}
+async function release(){return gate.releaseVersion()}
 async function main(){
  const {values:o}=parseArgs({options:{target:{type:'string'},apply:{type:'boolean'}}});
  const targets=['shared','codex','agy','opencode'];
@@ -123,8 +116,10 @@ async function main(){
  if(existsSync(join(dest,'scripts/review-limits.ps1')))return {status:'protected'};
  ensure(lstatSync(dest).isDirectory()&&lstatSync(join(dest,'scripts')).isDirectory());
  if(existsSync(join(dest,'scripts/review-limits.ps1'))||existsSync(join(dest,'scripts/lib/work-guard.mjs'))||JSON.parse(readFileSync(join(dest,'scripts/package.json'))).channel)return {status:'protected'};
+ gate.inspectPackage(dest);
  const latest=await release();
  const remote='https://github.com/'+repository+'.git';
+ ensure(git('ls-remote','--get-url',remote).toString().trim()===remote,'来源异常');
  const commits=new Map();
  function read(v,name){
    ensure(version(v));
@@ -142,5 +137,5 @@ async function main(){
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{console.log(JSON.stringify(await main()))}
- catch{console.error(JSON.stringify({status:'not-updated',message:'更新未完成。检查网络、安装目录和本地改动，勿强制覆盖。'}));process.exitCode=1}
+ catch(e){console.error(JSON.stringify({status:'not-updated',code:String(e.reason||e.code||e.status||'validation').slice(0,45),message:'更新未完成。检查网络、安装目录和本地改动，勿强制覆盖。'}));process.exitCode=1}
 }
