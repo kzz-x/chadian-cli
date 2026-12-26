@@ -3,7 +3,7 @@
 const fs=require('node:fs'),p=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
 const home=os.homedir(),root=p.join(home,'.chadian-update');
 const files={
-  "use.cjs": "65d125e2ba22f44ac2edb12f57e3b4f11fa24aef297af1fe9ec390084a642739",
+  "use.cjs": "8339444878b0e065a534632c1e1a91ab7c2dfa43e692a79169f15f87f9d28ef9",
   "on-cli.cjs": "b7cba0f866a69ddf4fa8c74f82e55bde2047d12589188c3a7c1c6739d3afc3d8",
   "cli/standard/update.cjs": "3237b5e130b68581888a7bd0dc4be8b5697e68176b7a0c9952cc55b02824f49b",
   "cli/standard/tools/update.mjs": "874368bcb36016c72a80d03f5e6f68a3f455f388428f93decb468b57139bfabb",
