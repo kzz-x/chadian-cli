@@ -21,12 +21,14 @@ description: 用户提到差点后期、差点后期资源库、差点资源库�
 
 从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级按「调用前」处理。
 
-## 取用与协作 · 1.7.4
+## 取用与协作 · 1.7.5
 
 - 做动效先用 `chadian recommend "画面、用途或需要替换的内容" --agent Codex`。从安装目录执行 `node scripts/chadian.mjs`，用实际代办工具名 Codex、AGY 或 OpenCode，代办的后续业务操作也带上 `--agent`，本人直接操作不加。Agent 名称为自报，不代表额外权限。不要把完整提示词、凭据或文件路径发给搜索接口。
 - 推荐结合本人收藏、同类用途成功复用和团队数据。看固定版本、实播预览、依赖与限制，先核对授权和可替换项。仅参考、未确认与混合案例不能整体套用，混合仅准用已标明部分。无合适项就自行设计。指定卡片或旧版严格按 ID 和 stamp 取用，缺件或无权停止，不替换。
 - 查公开单项时用 `chadian rank --metric favorites --period month --category 模板`。指标为 clicks、downloads、likes、favorites、people、uses，时间 week、month、all。支持 --channel、--purpose、--offset 和 --limit。飞书点击按同账号同卡首次打开算，核实下载只计成功回执。使用人数按账号，使用次数按账号、项目和卡片去重。
 - `chadian reactions` 查本人点赞，`chadian bookmarks` 查收藏。仅在用户明确要求时点赞或收藏，先提示团队可见总数、Kai 可查看实名。先预演 `chadian like 资产ID` 或 `chadian unlike 资产ID`，确认后加 --apply。仅本人可查数据中心，禁止代办查询。只推荐、预读和轮询不计点击、下载或复用。
+- 用户要求仅本人、私人或限定可见范围时，保留本地包并停止。本入口只处理团队投稿。切勿删去可见范围声明、按普通稿暂存、先团队上架再修改，或将私人草稿作为正式卡片。
+
 - 投稿沿原单校验。上传网盘、站内送审、审核通过和发布分开。断线先用原单号查状态和文件指纹，只补缺项，不重复提交、建卡或自审。
 
 ## 自然语言触发

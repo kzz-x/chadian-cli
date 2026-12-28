@@ -80,6 +80,8 @@ reject <原单号> --kind draft --revision <数字> --note "缺少同版贴图" 
 
 通过和退回是二选一。预审未完成的极简稿不可直接发布。`--screened` 只用于已经核完同一版本的稿件。已准备的稿件通过后回读 `asset`。完整投稿用 `--kind package`，改版用 `--kind change`。审批和完成上架可能分步，仍待传输时查询 `package` 或 `change`，按原记录的 run、step 接口续作，直至回读已完成且卡片、作者、预览及来源匹配。请求超时先查原单。
 
+用户要求仅本人、私人或限定可见范围时，保留本地包并停止。本入口只处理团队投稿。切勿删去可见范围声明、按普通稿暂存、先团队上架再修改，或将私人草稿作为正式卡片。
+
 完整投稿用 `upload <目录> --channel "<投稿人所选频道>"`。清单的 channel 必须是与所选频道一致的单个字符串。`投稿清单.json` 需提供 category、channel、title、assetKey、version、uses、style、format、usage、prompt、origin、keywords、dependencies、files，案例另有 caseSource。用途、风格、格式、关键词、依赖为数组。files 使用相对路径 path 和 role。project、poster、preview 各一份，附加材料用 extra。`同版预览记录.json` 含制作方式 method 和三份主文件的 assets 数组，每项写 role、path、sha256。仅在核实材料和来源后填写。普通投稿按权限送审。管理员整包直发需另有明确上架指令，使用 `--publish --apply`。已有卡用改版流程。
 
 ## 属性、收藏和其他管理
@@ -153,7 +155,7 @@ prepare watch --apply
 
 从正式发行包根目录运行 `node tools/bootstrap.mjs --target codex`，按实际工具替换为 shared、agy 或 opencode。只有本人允许安装时才加 `--apply`。已有受保护或多个不确定入口时停下核对。飞书 CLI 缺失时用 npm 安装官方包，已经安装但授权失效只由本人完成飞书授权。完成后核对 `doctor` 和 `verify`。常规升级按本版 SKILL.md「调用前」处理，不跨渠道。
 
-## 取用与协作 · 1.7.4
+## 取用与协作 · 1.7.5
 
 > 单独执行先按 ../SKILL.md「调用前」核版，同次已查不重复，更新后重读本节。
 

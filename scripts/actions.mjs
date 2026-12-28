@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {routes,address,site} from './routes.mjs';
 import {download,upload,saveFile} from './files.mjs';
-import {bindChannel,sameChannel} from './channels.mjs';
+import {bindChannel,sameChannel,guardUploadScope} from './channels.mjs';
 const kinds=new Set(['draft','package','change']);
 const grades=new Map([['原创','original'],['复刻','recreated'],['复刻+原创','mixed'],['复刻＋原创','mixed'],['original','original'],['recreated','recreated'],['mixed','mixed']]);
 const sensitive=new Set(['member-set','remove','removal-authorize','reconcile','reviewer-set','archive','revoke','background-revoke','drive-disconnect','import','publish-ready','draft-state','package-state','change-state','agent-hint','task-decision','package-create','change-run','change-step','package-step','package-run','attribution','verified-preview','admin-listing','listing','grade','patch','verify-feature','web-task','suggest','drive-revision']);
@@ -51,6 +51,12 @@ export async function parse(argv){
   if(o.agent&&!['Codex','OpenCode','AGY','Agent'].includes(o.agent))throw Error('请使用实际代办工具 Codex、AGY、OpenCode 或 Agent。');
   if(['recommend','rank'].includes(name))for(const k of ['metric','period','category','purpose','channel'])if(o[k])o.query[k]=o[k];
   if(o.help)return ['help',[name],o];
+  if(name==='upload'&&(o.data!==undefined||tokens.some(t=>t.kind==='option'&&t.name==='query')||Object.keys(o.query).length))
+    throw Object.assign(Error('upload 不接收额外请求体或查询参数，请核对命令和清单，避免误发。'),{code:'UPLOAD_SCOPE'});
+  if(['package-create','intake','stage','import','file-begin'].includes(name)){
+    guardUploadScope(o.body);
+    guardUploadScope(o.query);
+  }
   bindChannel(name,o);
   return [name,args,o];
 }

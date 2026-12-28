@@ -6,7 +6,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {lark} from './transport.mjs';
 import {site} from './routes.mjs';
 import {driveToken} from './site.mjs';
-import {requireChannel,sameChannel} from './channels.mjs';
+import {requireChannel,sameChannel,guardUploadScope} from './channels.mjs';
 export const resource=name=>new URL((existsSync(new URL('./lib/',import.meta.url))?'./lib/':'../../terminal/')+name,import.meta.url);
 async function digest(file){
   const h=createHash('sha256');
@@ -49,6 +49,7 @@ async function stage(client,path,meta){
   return {id:f.id,digest:meta.digest,bytes:meta.bytes,existing:f.existing};
 }
 export async function upload(c,file,o,onlyStage=false){
+  if(o.private)throw Object.assign(Error('当前入口不支持受限可见范围，已停止。'),{code:'UPLOAD_SCOPE'});
   const channel=requireChannel(o.channel);
   const path=resolve(file);
   if(!onlyStage&&(await lstat(path)).isDirectory())return fullFolder(c,path,o);
@@ -65,10 +66,14 @@ export async function upload(c,file,o,onlyStage=false){
 async function fullFolder(c,root,o){
   root=await realpath(root); // macOS /tmp and /var can be aliases for /private.
   const {readBound,makePlan,verifyProvenance}=await import(resource('manifest.mjs'));
+  const [manifest,stat]=await readBound(root,'投稿清单.json');
+  if(stat.size>128*1024)throw Error('清单过大');
+  const raw=await readFile(manifest,'utf8');
+  const extra=JSON.parse(raw.replace(/^\uFEFF/,''));
+  guardUploadScope(extra);
   const plan=await makePlan(root);
   sameChannel(o.channel,plan.channel);
-  const [manifest]=await readBound(root,'投稿清单.json');
-  const extra=JSON.parse((await readFile(manifest,'utf8')).replace(/^\uFEFF/,''));
+  if(await readFile(manifest,'utf8')!==raw)throw Error('投稿清单已变化，请重新核实可见范围和文件。');
   await verifyProvenance(root,plan);
   for(const k of ['keywords','dependencies'])if(!Array.isArray(extra[k])||!extra[k].some(s=>typeof s==='string'&&s.trim()))throw Error('投稿清单缺少 '+k+'。');
   if(plan.category==='案例'&&!plan.caseSource)throw Error('案例必须填写 caseSource。');
@@ -85,9 +90,10 @@ async function fullFolder(c,root,o){
     files.push({id,role:item.role,path:item.path});
   }
   const {category,title,version,assetKey,origin,prompt,usage,caseSource}=plan;
-  const result=await c.call('package-create',[],{body:{category,title,version,assetKey,origin,prompt,usage,caseSource,confirmed:true,files,
-    tags:{用途:plan.uses,风格:plan.style,软件或格式:plan.format,频道:[plan.channel],关键词:extra.keywords,依赖:extra.dependencies,简介:extra.description||''}}});
-  return result;
+  if(await readFile(manifest,'utf8')!==raw)throw Error('投稿清单已变化，未提交。请重新核对。');
+  const body={category,title,version,assetKey,origin,prompt,usage,caseSource,confirmed:true,files,
+    tags:{用途:plan.uses,风格:plan.style,软件或格式:plan.format,频道:[plan.channel],关键词:extra.keywords,依赖:extra.dependencies,简介:extra.description||''}};
+  return c.call('package-create',[],{body});
 }
 export function restriction(source){
   const x=source.caseUsage||source.commercialUsage;

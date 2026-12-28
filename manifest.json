@@ -1,7 +1,7 @@
 [
   {
     "name": "SKILL.md",
-    "sha256": "657e6fb36aeb4006e4e6c234d0994c0409db295db95b7ec1391fd60f9add1899"
+    "sha256": "dd760cace2d0571ef515a1211a2790fa38a16674d01c8ae641d6f1f1532f4e3c"
   },
   {
     "name": "check.cjs",
@@ -21,15 +21,15 @@
   },
   {
     "name": "scripts/channels.mjs",
-    "sha256": "a42e31be8f77a53fb89c2faefde981f75152878d4a8471830ec8afa7ad9d5834"
+    "sha256": "b2edb2dbf7879ca1eda5d7c5a2f618663b4f7e7b6911e791b0a2860b869ccf04"
   },
   {
     "name": "references/operations.md",
-    "sha256": "a30df99647015d2b19369a25c1e10dc1f554ac11d7214c33d9f997588e70288a"
+    "sha256": "5ebc4067fdf4bbdd98dab0576b2c7a933966840aa19751f2ff4753b6617a7bdf"
   },
   {
     "name": "references/publishing.md",
-    "sha256": "aa11a19e0225b4205ecf6624531e858acc2fd2f1970a58e25230a65cac21092c"
+    "sha256": "245d3248be550064feffdfc9c4fce3f99ac879801cbb056fac65b53f717582a5"
   },
   {
     "name": "agents/openai.yaml",
@@ -45,7 +45,7 @@
   },
   {
     "name": "scripts/actions.mjs",
-    "sha256": "37607d5364df15227e39b50663e9dcc5da74980bc39715b25672a67a7fd8fa7d"
+    "sha256": "b10ac2e46427ad1eab6e2542d092c2c5bd898bed01c80c61cb39306cc887a861"
   },
   {
     "name": "scripts/usage.mjs",
@@ -61,7 +61,7 @@
   },
   {
     "name": "scripts/files.mjs",
-    "sha256": "26e9d0474496b95da1012a0fbbc089cb5d42a3b615e4b32de9564d4950e299ec"
+    "sha256": "3720a460aea370acc4be8f9b0b811c5d76d9e669a4f090f710e69642f060598f"
   },
   {
     "name": "scripts/worker.mjs",
@@ -77,11 +77,11 @@
   },
   {
     "name": "scripts/package.json",
-    "sha256": "428711054172543351ca4133b0353ddc33853fa969a9f4aba084a88277ee5846"
+    "sha256": "357740cf488d238714d83d1dbe2fba3860a07d623d75b832fdc873b8ae945584"
   },
   {
     "name": "scripts/package-lock.json",
-    "sha256": "6ef9f50274a4223aa0c396110197d575c671c59b69ecc6b3135da66834d794bb"
+    "sha256": "0a39ce267bf247323056f73ad3c764d03326cb99ef3c7857319ca6b6ab9afb8e"
   },
   {
     "name": "scripts/lib/manifest.mjs",
@@ -117,6 +117,6 @@
   },
   {
     "name": "README.md",
-    "sha256": "f60c0950d57d56db076e2eb3238a03227d1b8e2c1857efc696f7eed8b659ef64"
+    "sha256": "56397eeadc79cb8ef989efe4b348137595068f8fad68acd658c683ee502b2fa8"
   }
 ]
